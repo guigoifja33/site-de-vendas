@@ -1,0 +1,2046 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Zvokra Studio IA — Vídeos Dark com IA Prontos para Postar</title>
+    <meta name="description" content="Zvokra Studio IA: vídeos completos para canal dark produzidos com IA — roteiro, cenas cinematográficas, narração em português, thumbnail e vídeo editado pronto para postar. Assista ao vídeo “A IA Acordou” e garanta seu pacote." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #030711;
+        --bg-2: #060d1f;
+        --painel: #0a1526;
+        --painel-2: #0d1b33;
+        --linha: rgba(56, 189, 248, 0.22);
+        --linha-forte: rgba(34, 211, 238, 0.55);
+        --ciano: #22d3ee;
+        --ciano-claro: #67e8f9;
+        --azul: #38bdf8;
+        --azul-forte: #2563eb;
+        --texto: #eaf6ff;
+        --suave: #a8c4e2;
+        --apagado: #6f8db1;
+        --ok: #34d399;
+        --raio: 16px;
+        --fonte-titulo: "Press Start 2P", "VT323", monospace;
+        --fonte-corpo: "VT323", "Courier New", monospace;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1100px 500px at 85% -5%, rgba(37, 99, 235, 0.22), transparent 60%),
+          radial-gradient(900px 480px at -10% 30%, rgba(34, 211, 238, 0.10), transparent 55%),
+          linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, var(--bg) 100%);
+        color: var(--texto);
+        font-family: var(--fonte-corpo);
+        font-size: 1.35rem;
+        line-height: 1.45;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image:
+          linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 30%, transparent 100%);
+      }
+      main, header, footer { position: relative; z-index: 1; }
+      img { max-width: 100%; display: block; }
+      a { color: var(--ciano-claro); }
+      button { font-family: inherit; cursor: pointer; }
+      :focus-visible { outline: 2px solid var(--ciano); outline-offset: 3px; border-radius: 6px; }
+
+      .conteudo { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+      /* ---------- Barra superior ---------- */
+      .topo {
+        position: sticky; top: 0; z-index: 40;
+        backdrop-filter: blur(14px);
+        background: rgba(3, 7, 17, 0.82);
+        border-bottom: 1px solid var(--linha);
+      }
+      .topo .conteudo { display: flex; align-items: center; gap: 1rem; padding-block: 0.55rem; }
+      .marca { display: flex; align-items: center; gap: 0.6rem; font-family: var(--fonte-titulo); font-weight: 800; letter-spacing: 0.08em; font-size: 0.95rem; color: var(--texto); text-decoration: none; white-space: nowrap; }
+      .marca svg { flex: none; filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.8)); }
+      .marca em { font-style: normal; color: var(--ciano); }
+      .marca .logo-img {
+        width: 38px; height: 38px; flex: none; border-radius: 9px;
+        border: 1px solid var(--linha-forte); image-rendering: pixelated;
+        box-shadow: 0 0 14px rgba(34, 211, 238, 0.55);
+      }
+      .marca .marca-texto { display: flex; flex-direction: column; line-height: 1.15; }
+      .marca .marca-sub { font-family: var(--fonte-corpo); font-weight: 600; letter-spacing: 0.16em; font-size: 0.62rem; color: var(--suave); text-transform: uppercase; }
+      .nav { margin-left: auto; display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
+      .nav a { color: var(--suave); text-decoration: none; font-weight: 600; padding: 0.55rem 0.7rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 10px; }
+      .nav a:hover { color: var(--texto); background: rgba(56, 189, 248, 0.10); }
+      @media (max-width: 760px) { .nav a.oculto-movel { display: none; } }
+
+      /* ---------- Botões ---------- */
+      .botao {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+        min-height: 3.25rem; padding: 0.8rem 1.7rem;
+        border: none; border-radius: 12px;
+        background: linear-gradient(135deg, var(--ciano) 0%, var(--azul-forte) 100%);
+        color: #ffffff; font-weight: 700; font-size: 1.12rem; letter-spacing: 0.02em;
+        text-decoration: none; text-align: center;
+        box-shadow: 0 0 26px rgba(34, 211, 238, 0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+        transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      }
+      .botao:hover { filter: brightness(1.12); box-shadow: 0 0 38px rgba(34, 211, 238, 0.65), inset 0 1px 0 rgba(255,255,255,0.35); transform: translateY(-2px); }
+      .botao:active { transform: translateY(0); }
+      .botao.grande { min-height: 3.7rem; padding: 1rem 2.3rem; font-size: 1.28rem; border-radius: 14px; }
+      .botao.fantasma {
+        background: rgba(10, 21, 38, 0.65); color: var(--ciano-claro);
+        border: 1px solid var(--linha-forte); box-shadow: none;
+      }
+      .botao.fantasma:hover { background: rgba(34, 211, 238, 0.14); box-shadow: 0 0 22px rgba(34, 211, 238, 0.3); }
+      .botao:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+      .botao-topo { min-height: 2.75rem; padding: 0.5rem 1.15rem; font-size: 1rem; }
+
+      /* ---------- Hero ---------- */
+      .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--linha); }
+      .hero-fundo { position: absolute; inset: 0; }
+      .hero-fundo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: 0.5; }
+      .hero-fundo::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(3,7,17,0.55) 0%, rgba(3,7,17,0.35) 45%, var(--bg) 100%),
+                    radial-gradient(700px 340px at 50% 38%, transparent 30%, rgba(3,7,17,0.55) 100%);
+      }
+      #rede-neural { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; }
+      .hero .conteudo { position: relative; z-index: 2; text-align: center; padding: clamp(3.2rem, 9vw, 6.5rem) 0 clamp(3rem, 7vw, 5rem); }
+      .selo {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        border: 1px solid var(--linha-forte); border-radius: 999px;
+        padding: 0.45rem 1.05rem; min-height: 2.4rem;
+        background: rgba(4, 12, 24, 0.72); color: var(--ciano-claro);
+        font-weight: 700; letter-spacing: 0.14em; font-size: 0.82rem; text-transform: uppercase;
+      }
+      .selo .ponto { width: 9px; height: 9px; border-radius: 50%; background: var(--ciano); box-shadow: 0 0 12px var(--ciano); animation: pulsar 1.8s ease-in-out infinite; }
+      @keyframes pulsar { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      .hero h1 {
+        font-family: var(--fonte-titulo); font-weight: 900;
+        font-size: clamp(2.6rem, 9.5vw, 5.6rem); line-height: 1.04; letter-spacing: 0.015em;
+        margin: 1.2rem auto 0.6rem; max-width: 12ch;
+        color: #ffffff;
+        text-shadow: 0 0 18px rgba(34, 211, 238, 0.75), 0 0 60px rgba(37, 99, 235, 0.6);
+      }
+      .hero h1 .neon { color: var(--ciano); }
+      .hero .subtitulo { font-size: clamp(1.2rem, 3.4vw, 1.55rem); font-weight: 600; color: var(--texto); max-width: 44ch; margin: 0.8rem auto 0; }
+      .hero .subtitulo strong { color: var(--ciano-claro); }
+      .hero .descricao { color: var(--suave); max-width: 58ch; margin: 0.9rem auto 0; font-size: 1.12rem; }
+      .hero .acoes { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+      .hero .a-partir { margin-top: 1.1rem; color: var(--suave); font-weight: 600; }
+      .hero .a-partir strong { color: var(--ciano-claro); font-size: 1.25rem; }
+      .hero .mini-lista { display: flex; gap: 0.5rem 1.4rem; justify-content: center; flex-wrap: wrap; margin-top: 1.8rem; color: var(--suave); font-weight: 600; font-size: 1rem; }
+      .hero .mini-lista span { display: inline-flex; align-items: center; gap: 0.45rem; }
+      .hero .mini-lista svg { color: var(--ok); flex: none; }
+
+      /* ---------- Seções ---------- */
+      section { padding: clamp(3rem, 7vw, 4.8rem) 0; }
+      .titulo-secao {
+        font-family: var(--fonte-titulo); font-weight: 800;
+        font-size: clamp(1.55rem, 4.6vw, 2.4rem); line-height: 1.15; letter-spacing: 0.01em;
+        margin: 0 0 0.6rem; text-align: center; color: #fff;
+        text-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+      }
+      .titulo-secao .neon { color: var(--ciano); }
+      .sub-secao { text-align: center; color: var(--suave); max-width: 62ch; margin: 0 auto 2.4rem; font-size: 1.12rem; }
+
+      /* ---------- Exemplo ---------- */
+      .exemplo-grade { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; align-items: center; }
+      @media (max-width: 860px) { .exemplo-grade { grid-template-columns: 1fr; } }
+      .moldura-video {
+        position: relative; border-radius: var(--raio); overflow: hidden;
+        border: 1px solid var(--linha-forte);
+        box-shadow: 0 0 44px rgba(34, 211, 238, 0.28), 0 24px 50px rgba(0, 0, 0, 0.55);
+      }
+      .moldura-video img, .moldura-video video { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+      .moldura-video video { display: block; background: #000; }
+      .moldura-video .duracao {
+        position: absolute; right: 0.8rem; bottom: 0.8rem;
+        background: rgba(2, 6, 14, 0.88); color: #fff; font-weight: 700;
+        padding: 0.28rem 0.65rem; border-radius: 8px; font-size: 0.95rem; border: 1px solid var(--linha);
+      }
+      .moldura-video .etiqueta {
+        position: absolute; left: 0.8rem; top: 0.8rem;
+        background: rgba(2, 6, 14, 0.88); color: var(--ciano-claro); font-weight: 700; letter-spacing: 0.1em;
+        padding: 0.35rem 0.7rem; border-radius: 8px; font-size: 0.8rem; text-transform: uppercase; border: 1px solid var(--linha-forte);
+      }
+      .exemplo-texto h3 { font-family: var(--fonte-titulo); font-size: clamp(1.3rem, 3.4vw, 1.7rem); margin: 0 0 0.7rem; color: #fff; }
+      .exemplo-texto p { color: var(--suave); margin: 0 0 1rem; }
+      .ficha { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: 0.55rem; }
+      .ficha li { display: flex; gap: 0.6rem; align-items: baseline; color: var(--texto); font-weight: 600; }
+      .ficha li svg { color: var(--ciano); flex: none; transform: translateY(2px); }
+      .ficha li span { color: var(--suave); font-weight: 500; }
+
+      /* ---------- Benefícios / inclui ---------- */
+      .grade-beneficios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+      @media (max-width: 900px) { .grade-beneficios { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 580px) { .grade-beneficios { grid-template-columns: 1fr; } }
+      .beneficio {
+        background: linear-gradient(180deg, var(--painel-2), var(--painel));
+        border: 1px solid var(--linha); border-radius: var(--raio);
+        padding: 1.4rem 1.3rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      }
+      .beneficio:hover { border-color: var(--linha-forte); box-shadow: 0 0 26px rgba(34, 211, 238, 0.18); transform: translateY(-3px); }
+      .beneficio .icone {
+        width: 52px; height: 52px; border-radius: 13px; display: grid; place-items: center;
+        background: rgba(34, 211, 238, 0.12); border: 1px solid var(--linha-forte); color: var(--ciano);
+        margin-bottom: 0.9rem; box-shadow: 0 0 16px rgba(34, 211, 238, 0.22);
+      }
+      .beneficio h3 { margin: 0 0 0.4rem; font-size: 1.22rem; font-weight: 700; color: #fff; }
+      .beneficio p { margin: 0; color: var(--suave); font-size: 1.02rem; }
+
+      .inclui-caixa {
+        margin-top: 2.2rem; border: 1px dashed var(--linha-forte); border-radius: var(--raio);
+        background: rgba(34, 211, 238, 0.05); padding: 1.6rem clamp(1.2rem, 4vw, 2.2rem);
+      }
+      .inclui-caixa h3 { text-align: center; font-family: var(--fonte-titulo); font-size: 1.05rem; letter-spacing: 0.06em; margin: 0 0 1.1rem; color: var(--ciano-claro); text-transform: uppercase; }
+      .inclui-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem 2rem; }
+      @media (max-width: 640px) { .inclui-lista { grid-template-columns: 1fr; } }
+      .inclui-lista li { display: flex; gap: 0.65rem; align-items: flex-start; font-weight: 600; }
+      .inclui-lista svg { color: var(--ok); flex: none; margin-top: 3px; }
+      .inclui-lista small { display: block; color: var(--suave); font-weight: 500; }
+
+      /* ---------- Pacotes ---------- */
+      #pacotes { background: radial-gradient(800px 380px at 50% 0%, rgba(37, 99, 235, 0.14), transparent 65%); }
+      .grade-pacotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; align-items: stretch; }
+      @media (max-width: 900px) { .grade-pacotes { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; } }
+      .pacote {
+        display: flex; flex-direction: column;
+        background: linear-gradient(180deg, var(--painel-2), var(--painel));
+        border: 1px solid var(--linha); border-radius: 20px; padding: 1.8rem 1.6rem;
+        position: relative;
+      }
+      .pacote.destaque { border: 1.5px solid var(--ciano); box-shadow: 0 0 38px rgba(34, 211, 238, 0.30); }
+      .pacote .selo-pacote {
+        position: absolute; top: -0.85rem; left: 50%; transform: translateX(-50%);
+        background: linear-gradient(135deg, var(--ciano), var(--azul-forte)); color: #fff;
+        font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+        padding: 0.32rem 0.95rem; border-radius: 999px; white-space: nowrap;
+        box-shadow: 0 0 18px rgba(34, 211, 238, 0.55);
+      }
+      .pacote h3 { font-family: var(--fonte-titulo); font-size: 1.12rem; letter-spacing: 0.03em; margin: 0.3rem 0 0.4rem; color: #fff; text-align: center; }
+      .pacote .para-quem { text-align: center; color: var(--suave); margin: 0 0 1.2rem; font-size: 1rem; }
+      .pacote .preco { text-align: center; margin: 0; }
+      .pacote .preco .valor { font-family: var(--fonte-titulo); font-weight: 900; font-size: 2.6rem; color: #fff; text-shadow: 0 0 16px rgba(34, 211, 238, 0.45); }
+      .pacote .preco .centavos { font-size: 1.3rem; color: var(--ciano-claro); font-weight: 700; }
+      .pacote .por-video { text-align: center; color: var(--apagado); font-weight: 600; margin: 0.15rem 0 1.3rem; }
+      .pacote ul { list-style: none; margin: 0 0 1.6rem; padding: 1.1rem 0 0; border-top: 1px solid var(--linha); display: grid; gap: 0.55rem; }
+      .pacote ul li { display: flex; gap: 0.55rem; align-items: flex-start; font-weight: 600; font-size: 1.02rem; }
+      .pacote ul svg { color: var(--ok); flex: none; margin-top: 3px; }
+      .pacote .botao { margin-top: auto; width: 100%; }
+
+      /* ---------- Como funciona ---------- */
+      .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; counter-reset: passo; }
+      @media (max-width: 900px) { .passos { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 520px) { .passos { grid-template-columns: 1fr; } }
+      .passo {
+        background: var(--painel); border: 1px solid var(--linha); border-radius: var(--raio);
+        padding: 1.5rem 1.3rem; position: relative; overflow: hidden;
+      }
+      .passo::before {
+        content: ""; position: absolute; inset: 0 auto 0 0; width: 3px;
+        background: linear-gradient(180deg, var(--ciano), transparent);
+      }
+      .passo .numero {
+        font-family: var(--fonte-titulo); font-weight: 900; font-size: 1.6rem; color: var(--ciano);
+        width: 54px; height: 54px; border: 1.5px solid var(--linha-forte); border-radius: 50%;
+        display: grid; place-items: center; margin-bottom: 0.9rem;
+        box-shadow: 0 0 18px rgba(34, 211, 238, 0.25); background: rgba(34, 211, 238, 0.07);
+      }
+      .passo h3 { margin: 0 0 0.4rem; font-size: 1.18rem; color: #fff; }
+      .passo p { margin: 0; color: var(--suave); font-size: 1rem; }
+
+      /* ---------- Depoimento ---------- */
+      .depoimento {
+        max-width: 720px; margin: 0 auto; text-align: center;
+        border: 1.5px dashed var(--linha-forte); border-radius: 20px;
+        padding: 2.2rem clamp(1.3rem, 5vw, 2.6rem); background: rgba(34, 211, 238, 0.04);
+      }
+      .depoimento .aspas { color: var(--ciano); opacity: 0.85; }
+      .depoimento .estrelas { display: flex; gap: 0.3rem; justify-content: center; margin: 0.8rem 0 1rem; color: rgba(168, 196, 226, 0.4); }
+      .depoimento .linha-texto { height: 0.95rem; border-radius: 6px; background: rgba(168, 196, 226, 0.14); margin: 0.55rem auto; }
+      .depoimento .linha-texto.curta { width: 62%; }
+      .depoimento .linha-nome { width: 38%; height: 0.85rem; }
+      .depoimento p { color: var(--apagado); font-weight: 600; margin: 1rem 0 0; }
+
+      /* ---------- Garantia ---------- */
+      .garantia {
+        display: grid; grid-template-columns: auto 1fr; gap: 1.6rem; align-items: center;
+        max-width: 860px; margin: 0 auto;
+        border: 1px solid var(--linha-forte); border-radius: 20px;
+        background: linear-gradient(135deg, rgba(34, 211, 238, 0.10), rgba(37, 99, 235, 0.08));
+        padding: clamp(1.5rem, 4vw, 2.3rem);
+        box-shadow: 0 0 30px rgba(34, 211, 238, 0.15);
+      }
+      @media (max-width: 620px) { .garantia { grid-template-columns: 1fr; text-align: center; justify-items: center; } }
+      .garantia .escudo { color: var(--ciano); filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.6)); }
+      .garantia h3 { font-family: var(--fonte-titulo); margin: 0 0 0.5rem; font-size: 1.25rem; color: #fff; }
+      .garantia p { margin: 0; color: var(--suave); }
+      .garantia p strong { color: var(--texto); }
+
+      /* ---------- FAQ ---------- */
+      .faq-lista { max-width: 820px; margin: 0 auto; display: grid; gap: 0.8rem; }
+      details.faq {
+        background: var(--painel); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden;
+      }
+      details.faq[open] { border-color: var(--linha-forte); }
+      details.faq summary {
+        min-height: 3.4rem; padding: 0.9rem 1.2rem; cursor: pointer; list-style: none;
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        font-weight: 700; font-size: 1.1rem; color: #fff;
+      }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary .seta { color: var(--ciano); flex: none; transition: transform 0.2s ease; }
+      details.faq[open ] summary .seta { transform: rotate(180deg); }
+      details.faq .resposta { padding: 0 1.2rem 1.15rem; color: var(--suave); }
+
+      /* ---------- CTA final ---------- */
+      .cta-final { text-align: center; }
+      .cta-final .caixa {
+        border: 1px solid var(--linha-forte); border-radius: 24px; overflow: hidden; position: relative;
+        box-shadow: 0 0 44px rgba(34, 211, 238, 0.22);
+      }
+      .cta-final img.fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.32; }
+      .cta-final .dentro { position: relative; padding: clamp(2.4rem, 6vw, 4rem) clamp(1.3rem, 5vw, 3rem); background: linear-gradient(180deg, rgba(3,7,17,0.35), rgba(3,7,17,0.78)); }
+      .cta-final h2 { font-family: var(--fonte-titulo); font-size: clamp(1.7rem, 5.4vw, 2.8rem); margin: 0 0 0.7rem; color: #fff; text-shadow: 0 0 18px rgba(34, 211, 238, 0.5); }
+      .cta-final p { color: var(--suave); max-width: 52ch; margin: 0 auto 1.8rem; font-size: 1.15rem; }
+
+      /* ---------- Divulgação ---------- */
+      .grade-divulgacao { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: stretch; }
+      @media (max-width: 900px) { .grade-divulgacao { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } }
+      .cartao-divulgacao {
+        display: flex; flex-direction: column;
+        background: linear-gradient(180deg, var(--painel-2), var(--painel));
+        border: 1px solid var(--linha); border-radius: var(--raio); padding: 1.5rem 1.4rem;
+      }
+      .cartao-divulgacao .canal { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.9rem; }
+      .cartao-divulgacao .canal .icone {
+        width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; flex: none;
+        background: rgba(34, 211, 238, 0.12); border: 1px solid var(--linha-forte); color: var(--ciano);
+        box-shadow: 0 0 14px rgba(34, 211, 238, 0.22);
+      }
+      .cartao-divulgacao .canal h3 { margin: 0; font-size: 1.2rem; color: #fff; }
+      .cartao-divulgacao .canal small { color: var(--apagado); font-weight: 600; }
+      .texto-divulgacao {
+        flex: 1; margin: 0 0 1.1rem; padding: 1rem 1.05rem;
+        background: rgba(3, 7, 17, 0.65); border: 1px solid var(--linha); border-radius: 12px;
+        color: var(--suave); font-size: 0.99rem; line-height: 1.55; white-space: pre-line;
+      }
+      .texto-divulgacao strong { color: var(--texto); }
+      .texto-divulgacao a { overflow-wrap: anywhere; }
+      .cartao-divulgacao .botao { width: 100%; }
+      .copiado-msg { color: var(--ok); font-weight: 700; min-height: 1.4em; margin: 0.5rem 0 0; text-align: center; font-size: 0.95rem; }
+
+      /* ---------- Pedidos registrados ---------- */
+      .pedidos-caixa {
+        max-width: 860px; margin: 0 auto;
+        border: 1px solid var(--linha); border-radius: 20px; background: var(--painel);
+        padding: clamp(1.4rem, 4vw, 2.1rem);
+      }
+      .pedidos-vazio { text-align: center; color: var(--suave); margin: 0; }
+      .pedidos-vazio strong { color: var(--texto); }
+      .lista-pedidos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+      .pedido-item {
+        display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; justify-content: space-between;
+        border: 1px solid var(--linha-forte); border-radius: 14px; padding: 0.95rem 1.15rem;
+        background: rgba(34, 211, 238, 0.05);
+      }
+      .pedido-item .pedido-cod { font-family: ui-monospace, Consolas, monospace; font-weight: 700; color: var(--ciano-claro); }
+      .pedido-item .pedido-nome { font-weight: 700; color: #fff; }
+      .pedido-item .pedido-valor { font-weight: 700; color: var(--texto); }
+      .pedido-item .pedido-detalhes { color: var(--suave); font-weight: 600; flex-basis: 100%; }
+      .pedido-item .pedido-status {
+        font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+        color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.5); border-radius: 999px; padding: 0.25rem 0.75rem;
+      }
+      .pedido-acoes { flex-basis: 100%; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+      .botao-mini { min-height: 2.6rem; padding: 0.45rem 1rem; font-size: 0.98rem; }
+      .item-catalogo.destaque-info { border: 3px solid var(--ciano); box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.5), 0 0 30px rgba(34, 211, 238, 0.25); position: relative; }
+      .item-catalogo .selo-info {
+        position: absolute; top: -0.85rem; left: 50%; transform: translateX(-50%);
+        background: linear-gradient(135deg, var(--ciano), var(--azul-forte)); color: #fff;
+        font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+        padding: 0.32rem 0.95rem; white-space: nowrap; border: 2px solid #041e30;
+        box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+      }
+      .envio-caixa {
+        border: 1px solid var(--linha-forte); background: rgba(3, 7, 17, 0.7);
+        padding: 1rem 1.1rem; margin-bottom: 1.2rem; text-align: left;
+      }
+      .envio-caixa .rotulo { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--apagado); font-weight: 700; margin: 0 0 0.45rem; }
+      .envio-caixa > p { color: var(--suave); margin: 0 0 0.8rem; }
+      .envio-caixa .campo { margin-bottom: 0.8rem; }
+
+      /* ---------- Rodapé ---------- */
+      footer { border-top: 1px solid var(--linha); padding: 2.2rem 0 6.5rem; color: var(--apagado); }
+      .rodape-marca { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+      .rodape-marca .logo-img {
+        width: 52px; height: 52px; border-radius: 12px;
+        border: 1px solid var(--linha-forte); image-rendering: pixelated;
+        box-shadow: 0 0 18px rgba(34, 211, 238, 0.5);
+      }
+      .rodape-marca .nome {
+        font-family: var(--fonte-titulo); font-weight: 800; letter-spacing: 0.08em;
+        font-size: 1.05rem; color: var(--texto); margin: 0;
+      }
+      .rodape-marca .nome em { font-style: normal; color: var(--ciano); }
+      .rodape-marca .slogan { margin: 0; font-size: 0.98rem; }
+      footer .conteudo { display: grid; gap: 1.4rem; }
+      .vendedor { border: 1px solid var(--linha); border-radius: 14px; background: var(--painel); }
+      .vendedor summary { min-height: 3.2rem; padding: 0.8rem 1.2rem; cursor: pointer; font-weight: 700; color: var(--suave); list-style: none; display: flex; align-items: center; gap: 0.6rem; }
+      .vendedor summary::-webkit-details-marker { display: none; }
+      .vendedor .campos { padding: 0 1.2rem 1.3rem; display: grid; gap: 1rem; }
+      .campo label { display: block; font-weight: 700; color: var(--suave); margin-bottom: 0.35rem; font-size: 0.98rem; }
+      .campo input {
+        width: 100%; min-height: 3rem; border-radius: 10px; border: 1px solid var(--linha);
+        background: var(--bg-2); color: var(--texto); padding: 0.6rem 0.85rem; font: inherit; font-size: 1rem;
+      }
+      .campo input:focus { border-color: var(--ciano); outline: none; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2); }
+      .campos-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      @media (max-width: 640px) { .campos-grade { grid-template-columns: 1fr; } }
+      .aviso-aplicado { color: var(--ok); font-weight: 700; min-height: 1.4em; }
+
+      /* ---------- Checkout (modal) ---------- */
+      .modal-fundo {
+        position: fixed; inset: 0; z-index: 80; display: none;
+        background: rgba(2, 5, 12, 0.78); backdrop-filter: blur(6px);
+        align-items: flex-end; justify-content: center; padding: 0;
+      }
+      .modal-fundo.aberto { display: flex; }
+      @media (min-width: 640px) { .modal-fundo { align-items: center; padding: 1.2rem; } }
+      .modal {
+        background: linear-gradient(180deg, var(--painel-2), var(--painel));
+        border: 1px solid var(--linha-forte); border-radius: 22px 22px 0 0;
+        width: min(560px, 100%); max-height: 92dvh; overflow-y: auto;
+        padding: 1.7rem clamp(1.2rem, 4.5vw, 2rem) 2rem;
+        box-shadow: 0 0 50px rgba(34, 211, 238, 0.3);
+      }
+      @media (min-width: 640px) { .modal { border-radius: 22px; } }
+      .modal .fechar {
+        float: right; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linha);
+        background: rgba(34, 211, 238, 0.08); color: var(--texto); font-size: 1.15rem; line-height: 1;
+      }
+      .modal h2 { font-family: var(--fonte-titulo); font-size: 1.3rem; margin: 0.2rem 0 0.4rem; color: #fff; }
+      .modal .resumo { color: var(--suave); margin: 0 0 1.2rem; }
+      .modal .resumo strong { color: var(--ciano-claro); }
+      .etapas-pagamento { list-style: none; counter-reset: pg; margin: 0 0 1.3rem; padding: 0; display: grid; gap: 0.65rem; }
+      .etapas-pagamento li { display: flex; gap: 0.7rem; align-items: flex-start; font-weight: 600; color: var(--suave); }
+      .etapas-pagamento li b { color: var(--texto); }
+      .etapas-pagamento .n {
+        flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+        border: 1.5px solid var(--linha-forte); color: var(--ciano); font-weight: 800; font-size: 0.95rem; margin-top: 1px;
+      }
+      .caixa-carteira {
+        border: 1px solid var(--linha-forte); border-radius: 14px; background: rgba(3, 7, 17, 0.7);
+        padding: 1rem 1.1rem; margin-bottom: 1.2rem;
+      }
+      .caixa-carteira .rotulo { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--apagado); font-weight: 700; margin: 0 0 0.45rem; }
+      .endereco {
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.98rem;
+        word-break: break-all; color: var(--ciano-claro); margin: 0 0 0.8rem; min-height: 1.5em;
+      }
+      .endereco.vazio { color: var(--apagado); font-family: var(--fonte-corpo); font-weight: 600; }
+      .linha-botoes { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+      .form-dados { display: none; }
+      .form-dados.mostrar { display: block; }
+      .form-dados .resumo { color: var(--suave); margin: 0 0 1.2rem; }
+      .form-dados .resumo strong { color: var(--ciano-claro); }
+      .form-dados .campo { margin-bottom: 1rem; }
+      .campo select {
+        width: 100%; min-height: 3rem; border-radius: 10px; border: 1px solid var(--linha);
+        background: var(--bg-2); color: var(--texto); padding: 0.6rem 0.85rem; font: inherit; font-size: 1rem;
+      }
+      .campo select:focus { border-color: var(--ciano); outline: none; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2); }
+      .form-erro { color: #f87171; font-weight: 700; min-height: 1.3em; margin: 0 0 0.6rem; }
+      .nota-honesta {
+        color: var(--apagado); font-size: 0.98rem; line-height: 1.5;
+        border: 1px dashed var(--linha-forte); border-radius: 12px;
+        background: rgba(34, 211, 238, 0.05); padding: 0.85rem 1rem; margin: 1.1rem 0 0;
+      }
+      .nota-honesta strong { color: var(--suave); }
+      .confirmacao { display: none; text-align: center; padding: 0.6rem 0 0.2rem; }
+      .confirmacao.mostrar { display: block; }
+      .confirmacao .selo-ok {
+        width: 68px; height: 68px; margin: 0 auto 1rem; border-radius: 50%;
+        border: 2px solid var(--ok); color: var(--ok); display: grid; place-items: center;
+        box-shadow: 0 0 24px rgba(52, 211, 153, 0.35);
+      }
+      .confirmacao h3 { font-family: var(--fonte-titulo); color: #fff; margin: 0 0 0.5rem; font-size: 1.15rem; }
+      .confirmacao p { color: var(--suave); margin: 0 0 0.6rem; }
+      .codigo-pedido {
+        display: inline-block; font-family: ui-monospace, Consolas, monospace; font-weight: 700;
+        border: 1px dashed var(--linha-forte); border-radius: 10px; padding: 0.45rem 1rem; color: var(--ciano-claro);
+        margin-bottom: 1rem;
+      }
+
+      /* ---------- Chat de suporte ---------- */
+      .chat-botao {
+        position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 90;
+        width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid var(--linha-forte);
+        background: linear-gradient(135deg, var(--ciano), var(--azul-forte)); color: #fff;
+        display: grid; place-items: center;
+        box-shadow: 0 0 30px rgba(34, 211, 238, 0.55);
+      }
+      .chat-botao .bolinha {
+        position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%;
+        background: var(--ok); border: 2px solid #04101f;
+      }
+      .chat-painel {
+        position: fixed; right: 1.1rem; bottom: 5.4rem; z-index: 90;
+        width: min(380px, calc(100vw - 1.6rem)); height: min(540px, calc(100dvh - 7.5rem));
+        display: none; flex-direction: column;
+        background: linear-gradient(180deg, var(--painel-2), var(--painel));
+        border: 1px solid var(--linha-forte); border-radius: 20px; overflow: hidden;
+        box-shadow: 0 0 44px rgba(34, 211, 238, 0.3);
+      }
+      .chat-painel.aberto { display: flex; }
+      .chat-topo { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1rem; border-bottom: 1px solid var(--linha); background: rgba(3, 7, 17, 0.5); }
+      .chat-topo .avatar {
+        width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center;
+        border: 1.5px solid var(--linha-forte); color: var(--ciano); background: rgba(34, 211, 238, 0.1);
+        box-shadow: 0 0 14px rgba(34, 211, 238, 0.3);
+      }
+      .chat-topo strong { display: block; color: #fff; font-size: 1.05rem; line-height: 1.2; }
+      .chat-topo small { color: var(--ok); font-weight: 700; }
+      .chat-topo .fechar-chat { margin-left: auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--linha); background: transparent; color: var(--texto); font-size: 1.05rem; }
+      .chat-mensagens { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+      .msg { max-width: 86%; padding: 0.65rem 0.9rem; border-radius: 15px; font-size: 1rem; line-height: 1.45; white-space: pre-line; }
+      .msg.bot { align-self: flex-start; background: rgba(34, 211, 238, 0.12); border: 1px solid var(--linha); border-bottom-left-radius: 5px; color: var(--texto); }
+      .msg.eu { align-self: flex-end; background: linear-gradient(135deg, var(--azul-forte), #1d4ed8); color: #fff; border-bottom-right-radius: 5px; }
+      .msg.digitando { color: var(--suave); letter-spacing: 0.2em; }
+      .chat-atalhos { display: flex; gap: 0.45rem; flex-wrap: wrap; padding: 0 1rem 0.7rem; }
+      .atalho {
+        min-height: 2.5rem; padding: 0.4rem 0.8rem; border-radius: 999px;
+        border: 1px solid var(--linha-forte); background: rgba(34, 211, 238, 0.07); color: var(--ciano-claro);
+        font-weight: 700; font-size: 0.92rem; font-family: inherit;
+      }
+      .atalho:hover { background: rgba(34, 211, 238, 0.16); }
+      .chat-entrada { display: flex; gap: 0.55rem; padding: 0.8rem; border-top: 1px solid var(--linha); background: rgba(3, 7, 17, 0.5); }
+      .chat-entrada input {
+        flex: 1; min-height: 3rem; min-width: 0; border-radius: 12px; border: 1px solid var(--linha);
+        background: var(--bg-2); color: var(--texto); padding: 0.55rem 0.85rem; font: inherit; font-size: 1rem;
+      }
+      .chat-entrada input:focus { border-color: var(--ciano); outline: none; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2); }
+      .chat-entrada button {
+        width: 3rem; height: 3rem; flex: none; border-radius: 12px; border: none;
+        background: linear-gradient(135deg, var(--ciano), var(--azul-forte)); color: #fff; display: grid; place-items: center;
+      }
+
+      /* ---------- Animações de rolagem ---------- */
+      /* O estado oculto (.oculto) é aplicado via JavaScript apenas em
+         elementos fora da tela; sem JS, tudo fica visível. */
+      .revelar { transition: opacity 0.55s ease, transform 0.55s ease; }
+      .revelar.oculto { opacity: 0; transform: translateY(28px); }
+      .revelar.atraso-1 { transition-delay: 0.08s; }
+      .revelar.atraso-2 { transition-delay: 0.16s; }
+      .revelar.atraso-3 { transition-delay: 0.24s; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .revelar, .revelar.oculto { opacity: 1; transform: none; transition: none; }
+        .selo .ponto { animation: none; }
+        .botao, .beneficio { transition: none; }
+      }
+
+      /* ---------- Ajustes para celular ---------- */
+      @media (max-width: 760px) {
+        .hero .conteudo { padding-top: 1.9rem; padding-bottom: 2.6rem; }
+        .hero h1 { font-size: clamp(2.3rem, 12vw, 3.1rem); margin-top: 0.9rem; }
+        .hero .subtitulo { margin-top: 0.55rem; }
+        .hero .descricao { margin-top: 0.65rem; }
+        .hero .acoes { margin-top: 1.4rem; }
+        .hero .acoes .botao.grande { min-height: 3.3rem; font-size: 1.14rem; padding: 0.8rem 1.5rem; width: 100%; }
+        .hero .mini-lista { margin-top: 1.3rem; padding-right: 3.6rem; }
+        .chat-botao { width: 54px; height: 54px; right: 0.85rem; bottom: 0.85rem; }
+        .chat-painel { right: 0.8rem; bottom: 4.4rem; }
+      }
+
+
+      /* ---------- Cidade Fênixlândia (produto) ---------- */
+      .cidade-texto { color: var(--suave); max-width: 68ch; margin: 0 auto 1.4rem; text-align: center; font-size: 1.08rem; }
+      .cidade-texto strong { color: var(--texto); }
+      .explica-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin: 0 auto 1.6rem; max-width: 980px; }
+      @media (max-width: 720px) { .explica-grade { grid-template-columns: 1fr; } }
+      .explica-caixa { background: linear-gradient(180deg, var(--painel-2), var(--painel)); border: 2px solid var(--linha); padding: 1.35rem 1.3rem; box-shadow: 7px 7px 0 rgba(0,0,0,0.45); text-align: left; }
+      .explica-caixa.nao { border-color: rgba(248, 113, 113, 0.55); }
+      .explica-caixa h4 { margin: 0 0 0.8rem; font-size: 1.15rem; color: #fff; }
+      .explica-caixa.nao h4 { color: #fca5a5; }
+      .explica-caixa ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+      .explica-caixa li { display: flex; gap: 0.55rem; align-items: flex-start; font-weight: 600; font-size: 1rem; color: var(--suave); }
+      .explica-caixa li svg { flex: none; margin-top: 3px; }
+      .explica-caixa.faz li svg { color: var(--ok); }
+      .explica-caixa.nao li svg { color: #f87171; }
+      .preco-antigo { text-decoration: line-through; color: var(--apagado); font-size: 1.05rem; font-family: var(--fonte-corpo); }
+      .grade-pacotes.duas { grid-template-columns: repeat(2, 1fr); max-width: 780px; margin-inline: auto; }
+      @media (max-width: 900px) { .grade-pacotes.duas { grid-template-columns: 1fr; } }
+
+      /* ---------- Páginas (vistas) e catálogo ---------- */
+      .vista-oculta { display: none !important; }
+      .nav a.ativo { color: var(--texto); background: rgba(56,189,248,.14); border: 1px solid var(--linha-forte); }
+      .atalhos-grade { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+      @media (max-width: 1000px) { .atalhos-grade { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 540px) { .atalhos-grade { grid-template-columns: 1fr; } }
+      .atalho-card {
+        display: flex; flex-direction: column; gap: .45rem; text-decoration: none;
+        background: linear-gradient(180deg, var(--painel-2), var(--painel));
+        border: 1px solid var(--linha); padding: 1.2rem 1.1rem; color: var(--texto);
+      }
+      .atalho-card strong { font-size: 1.15rem; color: #fff; }
+      .atalho-card span { color: var(--suave); font-size: .98rem; }
+      .atalho-card .vai { color: var(--ciano-claro); font-weight: 700; margin-top: auto; }
+      .grade-catalogo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: stretch; }
+      @media (max-width: 900px) { .grade-catalogo { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 600px) { .grade-catalogo { grid-template-columns: 1fr; } }
+      .item-catalogo {
+        display: flex; flex-direction: column;
+        background: linear-gradient(180deg, var(--painel-2), var(--painel));
+        border: 1px solid var(--linha); padding: 1.4rem 1.3rem;
+      }
+      .item-catalogo .icone {
+        width: 52px; height: 52px; display: grid; place-items: center;
+        background: rgba(34,211,238,.12); border: 1px solid var(--linha-forte); color: var(--ciano);
+        margin-bottom: .9rem;
+      }
+      .item-catalogo h3 { margin: 0 0 .4rem; font-size: 1.22rem; color: #fff; }
+      .item-catalogo p { margin: 0 0 .8rem; color: var(--suave); font-size: 1rem; }
+      .item-catalogo ul { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: .45rem; }
+      .item-catalogo ul li { display: flex; gap: .5rem; font-weight: 600; font-size: .98rem; }
+      .item-catalogo ul svg { color: var(--ok); flex: none; margin-top: 3px; }
+      .item-catalogo .acoes-item { margin-top: auto; display: grid; gap: .6rem; }
+      .item-catalogo .preco-item { font-family: var(--fonte-titulo); color: #fff; font-size: 1.3rem; margin: 0 0 .8rem; }
+      .item-catalogo .preco-item small { display: block; font-family: var(--fonte-corpo); color: var(--apagado); font-size: .95rem; margin-top: .3rem; }
+      .subtitulo-bloco { font-family: var(--fonte-titulo); font-size: 1rem; color: var(--ciano-claro); text-align: center; margin: 2.6rem 0 1.4rem; text-transform: uppercase; letter-spacing: .05em; line-height: 1.6; }
+      .seguranca-caixa {
+        max-width: 860px; margin: 2.4rem auto 0; border: 1px solid var(--linha-forte);
+        background: rgba(34,211,238,.05); padding: 1.5rem clamp(1.2rem,4vw,2rem);
+      }
+      .seguranca-caixa h3 { margin: 0 0 .5rem; color: #fff; font-size: 1.2rem; }
+      .seguranca-caixa p { margin: 0; color: var(--suave); }
+      .seguranca-caixa strong { color: var(--texto); }
+      .rodape-links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+      .rodape-links a { color: var(--suave); text-decoration: none; font-weight: 600; }
+      .rodape-links a:hover { color: var(--ciano-claro); }
+      /* ---------- Tema pixel art ---------- */
+      :root { --raio: 0px; }
+      *, *::before, *::after { border-radius: 0 !important; }
+      img { image-rendering: pixelated; }
+      .topo { backdrop-filter: none; background: rgba(3, 7, 17, 0.97); border-bottom: 3px solid var(--linha-forte); }
+      .hero h1, .titulo-secao, .modal h2, .pacote h3, .marca,
+      .rodape-marca .nome, .cta-final h2, .confirmacao h3, .garantia h3,
+      .exemplo-texto h3, .inclui-caixa h3 { font-weight: 400; }
+      .hero h1 { font-size: clamp(1.65rem, 7.2vw, 3.3rem); line-height: 1.4; max-width: 18ch; text-shadow: 4px 4px 0 rgba(4, 32, 54, 0.95), 0 0 26px rgba(34, 211, 238, 0.45); }
+      .titulo-secao { font-size: clamp(1.02rem, 3.8vw, 1.65rem); line-height: 1.55; text-shadow: 3px 3px 0 rgba(4, 32, 54, 0.95); }
+      .cta-final h2 { font-size: clamp(1.05rem, 4.6vw, 1.8rem); line-height: 1.55; text-shadow: 3px 3px 0 rgba(4, 32, 54, 0.95); }
+      .pacote h3 { font-size: 0.92rem; line-height: 1.6; }
+      .modal h2 { font-size: 1.02rem; line-height: 1.6; }
+      .marca { font-size: 0.78rem; }
+      .rodape-marca .nome { font-size: 0.9rem; }
+      .exemplo-texto h3 { font-size: 1rem; line-height: 1.6; }
+      .garantia h3 { font-size: 0.98rem; line-height: 1.6; }
+      .confirmacao h3 { font-size: 0.92rem; line-height: 1.6; }
+      .inclui-caixa h3 { font-size: 0.8rem; line-height: 1.6; }
+      .pacote .preco .valor { font-size: 2rem; text-shadow: 3px 3px 0 rgba(4, 32, 54, 0.9); }
+      .passo .numero { font-size: 1.1rem; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5); }
+      .selo { border-width: 2px; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5); }
+      .botao {
+        border: 3px solid #041e30;
+        box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(255, 255, 255, 0.18);
+        text-transform: uppercase; letter-spacing: 0.05em;
+      }
+      .botao:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(255, 255, 255, 0.18); }
+      .botao:active { transform: translate(6px, 6px); box-shadow: 0 0 0 rgba(0, 0, 0, 0.6); }
+      .botao.fantasma { border-color: var(--ciano); box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6); }
+      .botao.fantasma:hover { box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6); }
+      .beneficio, .pacote, .passo, .cartao-divulgacao, .pedidos-caixa, .item-catalogo, .atalho-card, .seguranca-caixa,
+      details.faq, .caixa-carteira, .vendedor {
+        border-width: 2px;
+        box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.45);
+      }
+      .beneficio:hover { transform: translate(2px, 2px); box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.45); }
+      .pacote.destaque { border-width: 3px; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.5), 0 0 30px rgba(34, 211, 238, 0.25); }
+      .pacote .selo-pacote { border: 2px solid #041e30; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55); }
+      .modal { border-width: 3px; box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.55); }
+      .chat-painel { border-width: 3px; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55); }
+      .chat-botao { border-width: 3px; box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.6); }
+      .moldura-video { border-width: 3px; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.5), 0 0 34px rgba(34, 211, 238, 0.22); }
+      .garantia { border-width: 2px; box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.45); }
+      .cta-final .caixa { border-width: 3px; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.5); }
+      .inclui-caixa, .depoimento { border-width: 2px; }
+      .beneficio .icone, .cartao-divulgacao .canal .icone, .chat-topo .avatar, .item-catalogo .icone {
+        border-width: 2px; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+      }
+      .endereco, .codigo-pedido, .pedido-item .pedido-cod { font-family: var(--fonte-corpo); letter-spacing: 0.04em; }
+      .endereco { font-size: 1.18rem; }
+      .pedido-item, .pedido-item .pedido-status { border-width: 2px; }
+      .campo input, .campo select, .chat-entrada input, .atalho { border-width: 2px; }
+      ::-webkit-scrollbar { width: 12px; height: 12px; }
+      ::-webkit-scrollbar-track { background: var(--bg-2); }
+      ::-webkit-scrollbar-thumb { background: var(--azul-forte); border: 2px solid var(--bg-2); }
+      ::selection { background: var(--ciano); color: #04101f; }
+    </style>
+  </head>
+  <body>
+    <header class="topo">
+      <div class="conteudo">
+        <a class="marca" href="#/inicio" aria-label="Zvokra Studio IA — voltar ao início">
+          <img class="logo-img" src="assets/logo-muse-studio.png" alt="Logo da Zvokra Studio IA: olho de IA em pixel art azul neon" width="38" height="38" />
+          <span class="marca-texto">ZVOKRA<em>&nbsp;STUDIO IA</em><span class="marca-sub">Vídeos dark com IA</span></span>
+        </a>
+        <nav class="nav" aria-label="Navegação principal">
+          <a href="#/inicio" data-rota="inicio">Início</a>
+          <a href="#/catalogo" data-rota="catalogo" class="oculto-movel">Catálogo</a>
+          <a href="#/pacotes" data-rota="pacotes" class="oculto-movel">Pacotes</a>
+          <a href="#/servicos" data-rota="servicos" class="oculto-movel">Serviços</a>
+          <a href="#/divulgacao" data-rota="divulgacao" class="oculto-movel">Divulgação</a>
+          <a href="#/pedidos" data-rota="pedidos" class="oculto-movel">Pedidos</a>
+          <a href="#/pacotes" class="botao botao-topo">Comprar</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="inicio" data-pagina="inicio" style="padding:0">
+        <div class="hero-fundo" aria-hidden="true">
+          <img src="assets/hero-neon.webp" alt="" />
+          <canvas id="rede-neural"></canvas>
+        </div>
+        <div class="conteudo">
+          <p class="selo"><span class="ponto"></span> Zvokra Studio IA · produção de vídeos com inteligência artificial</p>
+          <h1>A IA <span class="neon">ACORDOU</span></h1>
+          <p class="subtitulo">E agora ela produz <strong>vídeos completos para o seu canal dark</strong> — prontos para postar.</p>
+          <p class="descricao">Roteiro, cenas cinematográficas, narração em português, thumbnail e edição final. Você não grava nada, não edita nada: só escolhe o pacote, paga e recebe o vídeo pronto.</p>
+          <div class="acoes">
+            <a class="botao grande" href="#/pacotes">Quero meu vídeo agora</a>
+            <a class="botao grande fantasma" href="#exemplo">Ver exemplo real</a>
+          </div>
+          <p class="a-partir">Pacotes a partir de <strong data-preco="unico">R$ 97</strong> · pagamento via Pix, PayPal ou Bitcoin Lightning</p>
+          <div class="mini-lista" aria-label="O que está incluído">
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Roteiro completo</span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cenas cinematográficas</span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Narração em português</span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Thumbnail inclusa</span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Vídeo editado e pronto</span>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- CENTRAL DE LINKS -->
+      <section id="atalhos" data-pagina="inicio" style="padding-top:2.2rem;padding-bottom:0">
+        <div class="conteudo">
+          <h2 class="titulo-secao revelar">Tudo da loja em <span class="neon">um lugar só</span></h2>
+          <p class="sub-secao revelar">Cada área da Zvokra Studio IA tem sua própria página. Toque em um cartão para ir direto:</p>
+          <div class="atalhos-grade">
+            <a class="atalho-card revelar" href="#/catalogo"><strong>Catálogo de entregas</strong><span>Cada item que você recebe, explicado um por um: vídeo, roteiro, cenas, narração e thumbnail.</span><span class="vai">Abrir catálogo →</span></a>
+            <a class="atalho-card revelar atraso-1" href="#/pacotes"><strong>Pacotes e preços</strong><span>Vídeo Único, Pacote 3 Vídeos e Pacote 5 Vídeos, com preço fechado e botão de compra.</span><span class="vai">Ver pacotes →</span></a>
+            <a class="atalho-card revelar atraso-2" href="#/servicos"><strong>Serviços avulsos</strong><span>Precisa de um item só? Thumbnail, roteiro ou narração separados, combinados no atendimento.</span><span class="vai">Ver serviços →</span></a>
+            <a class="atalho-card revelar" href="#/divulgacao"><strong>Divulgação</strong><span>Textos prontos para YouTube, TikTok e WhatsApp e o link do Escritório 3D, com botão de copiar.</span><span class="vai">Abrir divulgação →</span></a>
+            <a class="atalho-card revelar atraso-1" href="#/pedidos"><strong>Meus pedidos</strong><span>Os pedidos que você registrou, salvos neste navegador, com código de acompanhamento e status.</span><span class="vai">Ver pedidos →</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXEMPLO -->
+      <section id="exemplo" data-pagina="inicio">
+        <div class="conteudo">
+          <h2 class="titulo-secao revelar">Assista: <span class="neon">“A IA Acordou”</span></h2>
+          <p class="sub-secao revelar">Aperte o play e veja o que a Zvokra Studio IA entrega: este é o vídeo real <strong>“A IA Acordou — E Nada Vai Ser Como Antes”</strong>, produzido do roteiro à thumbnail, com a thumbnail original como capa do player. É esse padrão que chega no seu canal.</p>
+          <div class="exemplo-grade">
+            <figure class="moldura-video revelar" style="margin:0">
+              <video controls preload="none" playsinline poster="assets/capa-ia-acordou.jpg" aria-label="Vídeo A IA Acordou — E Nada Vai Ser Como Antes, produzido pela Zvokra Studio IA com o pacote completo">
+                <source src="assets/video-ia-acordou.mp4" type="video/mp4" />
+                Seu navegador não reproduz vídeos. Baixe o vídeo: <a href="assets/video-ia-acordou.mp4">video-ia-acordou.mp4</a>
+              </video>
+              <span class="etiqueta">Vídeo real — assista</span>
+              <span class="duracao">1:10 · 70 segundos</span>
+            </figure>
+            <div class="exemplo-texto revelar atraso-1">
+              <h3>“A IA Acordou — E Nada Vai Ser Como Antes”</h3>
+              <p>Um vídeo dark cinematográfico sobre inteligência artificial, feito para prender a atenção do primeiro ao último segundo. É exatamente esse padrão que você recebe no seu canal:</p>
+              <ul class="ficha">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Roteiro original <span>— história criada para o tema</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>7 cenas cinematográficas <span>— visual de cinema, tema dark</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Narração em português <span>— voz de impacto, no ritmo da história</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Thumbnail chamativa <span>— feita para gerar o clique</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Edição completa <span>— vídeo final de 70 segundos, pronto para postar</span></li>
+              </ul>
+              <a class="botao" href="#/pacotes">Quero um vídeo assim</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENEFÍCIOS -->
+      <section id="beneficios" data-pagina="inicio" style="padding-top:0">
+        <div class="conteudo">
+          <h2 class="titulo-secao revelar">Por que canais dark <span class="neon">precisam disso</span></h2>
+          <p class="sub-secao revelar">Canal dark vive de constância: quem posta sempre, cresce. O problema é que produzir cada vídeo toma horas. Aqui, a produção é por nossa conta.</p>
+          <div class="grade-beneficios">
+            <article class="beneficio revelar">
+              <div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c1.2-3.4 4.2-5 8-5s6.8 1.6 8 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4.5 4.5l15 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <h3>Você não aparece</h3>
+              <p>Nada de câmera, microfone ou vergonha. O canal cresce sem mostrar o rosto — o formato dark perfeito.</p>
+            </article>
+            <article class="beneficio revelar atraso-1">
+              <div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>Zero horas de edição</h3>
+              <p>Roteiro, cenas, narração e edição levam horas por vídeo. Você pula tudo isso e recebe o arquivo pronto.</p>
+            </article>
+            <article class="beneficio revelar atraso-2">
+              <div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5.5A1.5 1.5 0 015.5 4H20v13.5A1.5 1.5 0 0118.5 19H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 15.5h16" stroke="currentColor" stroke-width="1.8"/><path d="M8 8.5h8M8 11.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <h3>Roteiro que prende</h3>
+              <p>Histórias escritas para retenção: abertura forte, mistério crescente e final que faz o público comentar.</p>
+            </article>
+            <article class="beneficio revelar">
+              <div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9.5a4 4 0 010 5M18 7a7.5 7.5 0 010 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <h3>Narração em português</h3>
+              <p>Voz narrada em PT-BR, com o tom sério e envolvente que o público de canal dark espera ouvir.</p>
+            </article>
+            <article class="beneficio revelar atraso-1">
+              <div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="M4.5 17.5l4.8-4.3 3.4 3 2.6-2.3 4.2 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>Thumbnail que gera clique</h3>
+              <p>Imagem de capa forte, no estilo dos grandes canais do nicho, desenhada para se destacar no feed.</p>
+            </article>
+            <article class="beneficio revelar atraso-2">
+              <div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l2.2 4.9 5.3.6-3.9 3.6 1.1 5.2L12 15.2l-4.7 2.6 1.1-5.2L4.5 9l5.3-.6L12 3.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <h3>Pronto para postar</h3>
+              <p>Você recebe o vídeo editado e a thumbnail. É baixar, publicar e acompanhar as visualizações.</p>
+            </article>
+          </div>
+
+          <div class="inclui-caixa revelar">
+            <h3>Todo pacote inclui</h3>
+            <ul class="inclui-lista">
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Roteiro completo e original<small>História criada para o tema do seu vídeo</small></span></li>
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cenas cinematográficas<small>Visual dark de cinema, cena a cena</small></span></li>
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Narração em português<small>Voz narrada acompanhando o roteiro</small></span></li>
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Thumbnail do vídeo<small>Capa chamativa no mesmo tema do vídeo</small></span></li>
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vídeo editado e finalizado<small>Arquivo pronto para publicar no canal</small></span></li>
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Entrega após confirmação<small>A produção começa assim que o pagamento é confirmado</small></span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- CATÁLOGO -->
+      <section id="catalogo" data-pagina="catalogo">
+        <div class="conteudo">
+          <h2 class="titulo-secao revelar">Catálogo: tudo que <span class="neon">você recebe</span></h2>
+          <p class="sub-secao revelar">Página dedicada a cada item entregue pela Zvokra Studio IA. Veja o que é cada entrega, o que vem nela e peça pelo botão de cada cartão.</p>
+          <div class="grade-catalogo">
+<article class="item-catalogo revelar"><div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 9.3l4.8 2.7-4.8 2.7V9.3z" fill="currentColor"/></svg></div><h3>Vídeo completo editado</h3><p>O arquivo final do vídeo, editado e pronto para publicar no seu canal — é a entrega principal de todos os pacotes.</p><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Edição completa, do início ao fim</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Visual dark cinematográfico</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pronto para baixar e postar</li></ul><div class="acoes-item"><a class="botao" href="#exemplo" data-ir="inicio">Ver o vídeo de exemplo</a><a class="botao fantasma" href="#/pacotes">Comprar um pacote</a></div></article><article class="item-catalogo revelar"><div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5.5A1.5 1.5 0 015.5 4H20v13.5A1.5 1.5 0 0118.5 19H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 15.5h16" stroke="currentColor" stroke-width="1.8"/><path d="M8 8.5h8M8 11.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Roteiro original</h3><p>A história do vídeo escrita do zero para o tema escolhido, pensada para prender a atenção e gerar comentários.</p><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Abertura forte nos primeiros segundos</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Mistério crescente até o final</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Texto alinhado com você antes da produção</li></ul><div class="acoes-item"><button class="botao" type="button" data-comprar="unico">Pedir com o Vídeo Único</button><a class="botao fantasma" href="#/servicos">Pedir só o roteiro</a></div></article><article class="item-catalogo revelar"><div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="M4.5 17.5l4.8-4.3 3.4 3 2.6-2.3 4.2 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Cenas cinematográficas</h3><p>As imagens do vídeo, cena a cena, no visual de cinema que o público de canal dark reconhece na hora.</p><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Visual dark, cena a cena</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Combinadas com o roteiro</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Mesmo padrão do vídeo “A IA Acordou”</li></ul><div class="acoes-item"><a class="botao" href="#exemplo" data-ir="inicio">Ver as cenas no exemplo</a><a class="botao fantasma" href="#/pacotes">Comprar um pacote</a></div></article><article class="item-catalogo revelar"><div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9.5a4 4 0 010 5M18 7a7.5 7.5 0 010 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Narração em português</h3><p>A voz que conta a história do vídeo em PT-BR, com tom sério e envolvente, no ritmo certo de cada cena.</p><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Narração em português (PT-BR)</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tom de impacto, sem robô frio</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sincronizada com as cenas</li></ul><div class="acoes-item"><a class="botao" href="#exemplo" data-ir="inicio">Ouvir no vídeo de exemplo</a><a class="botao fantasma" href="#/servicos">Pedir só a narração</a></div></article><article class="item-catalogo revelar"><div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l2.2 4.9 5.3.6-3.9 3.6 1.1 5.2L12 15.2l-4.7 2.6 1.1-5.2L4.5 9l5.3-.6L12 3.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><h3>Thumbnail do vídeo</h3><p>A capa do vídeo, forte e chamativa, feita no mesmo tema para se destacar no feed e gerar o clique.</p><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Imagem de capa no tema do vídeo</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Estilo dos grandes canais do nicho</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Uma thumbnail para cada vídeo do pacote</li></ul><div class="acoes-item"><a class="botao" href="#exemplo" data-ir="inicio">Ver a thumbnail do exemplo</a><a class="botao fantasma" href="#/servicos">Pedir só a thumbnail</a></div></article><article class="item-catalogo revelar"><div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8.5 4.7v8.6L12 21l-8.5-4.7V7.7L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 7.7L12 12.4l8.5-4.7M12 12.4V21" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><h3>Kit pronto para postar</h3><p>Vídeo + thumbnail entregues juntos, organizados para você só baixar, publicar e acompanhar as visualizações.</p><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Arquivo do vídeo finalizado</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Thumbnail acompanhando</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Nada para gravar ou editar</li></ul><div class="acoes-item"><a class="botao" href="#/pacotes">Comprar um pacote</a><a class="botao fantasma" href="#/pedidos">Acompanhar meu pedido</a></div></article>
+          </div>
+
+          <h3 class="subtitulo-bloco revelar">Os pacotes do catálogo</h3>
+          <div class="grade-catalogo">
+            <article class="item-catalogo revelar">
+              <h3>Vídeo Único</h3>
+              <p class="preco-item"><span data-preco="unico">R$ 97</span><small>pagamento único · 1 vídeo completo com todos os itens acima</small></p>
+              <div class="acoes-item"><button class="botao" type="button" data-comprar="unico">Comprar Vídeo Único</button></div>
+            </article>
+            <article class="item-catalogo revelar atraso-1">
+              <h3>Pacote 3 Vídeos</h3>
+              <p class="preco-item"><span data-preco="tres">R$ 247</span><small>sai por <span data-preco-video="tres">R$ 82,33</span> por vídeo · 3 vídeos completos</small></p>
+              <div class="acoes-item"><button class="botao" type="button" data-comprar="tres">Comprar Pacote 3 Vídeos</button></div>
+            </article>
+            <article class="item-catalogo revelar atraso-2">
+              <h3>Pacote 5 Vídeos</h3>
+              <p class="preco-item"><span data-preco="cinco">R$ 397</span><small>sai por <span data-preco-video="cinco">R$ 79,40</span> por vídeo · 5 vídeos + thumbnails</small></p>
+              <div class="acoes-item"><button class="botao" type="button" data-comprar="cinco">Comprar Pacote 5 Vídeos</button></div>
+            </article>
+          </div>
+
+          <h3 class="subtitulo-bloco revelar">Novo produto — a nossa cidade à venda</h3>
+          <p class="cidade-texto revelar"><strong>Escritório Pixtuoid — Cidade Fênixlândia.</strong> É uma cópia da nossa própria cidade: o escritório virtual onde as equipes da Zvokra Studio IA aparecem trabalhando, agora à venda para você ter a sua. É uma <strong>cidade 3D jogável que abre direto no navegador</strong>: você anda por ela, entra nos prédios e vê suas equipes de IA representadas em ação, com os projetos organizados em painéis.</p>
+          <p class="cidade-texto revelar">Dentro da cidade você encontra: <strong>escritório central, praça, loja — com o link de vendas dentro da própria cidade —, Pregão de cripto com preços ao vivo, Prefeitura, Central de Vendas, cafeteria, biblioteca e as moradias das equipes</strong>, com <strong>50 personagens, missões e painéis</strong> para acompanhar o que cada equipe está fazendo.</p>
+          <div class="explica-grade">
+            <div class="explica-caixa faz revelar">
+              <h4>O que a cidade faz de verdade</h4>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Mostra o trabalho das suas equipes de forma visual e jogável: você enxerga quem está fazendo o quê, prédio por prédio.</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Organiza os seus projetos em um lugar só e deixa tudo visível em painéis e missões.</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tem o link de vendas dentro da própria cidade, na loja — quem visita a cidade chega à sua loja.</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Abre em qualquer navegador, sem instalar nada — e a versão Padrão funciona offline depois de baixada.</li>
+              </ul>
+            </div>
+            <div class="explica-caixa nao revelar atraso-1">
+              <h4>O que ela NÃO faz — leia antes de comprar</h4>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Ela <strong>mostra</strong> o trabalho, mas <strong>não faz o trabalho sozinha</strong>: os personagens representam as equipes — quem produz de verdade são as pessoas e as ferramentas por trás delas.</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><strong>Não se conecta sozinha</strong> com os seus agentes de IA nem com o seu Claude Code: é a cópia visual e jogável da nossa cidade, não uma integração automática com as suas ferramentas.</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><strong>Não gera dinheiro sozinha</strong> — e não prometemos renda nem lucro com ela. Dinheiro real vem de produtos e serviços de verdade, como os vídeos desta loja. A cidade organiza e mostra; vender continua sendo trabalho real.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="grade-catalogo">
+            <article class="item-catalogo revelar">
+              <div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V8.5L12 4l8 4.5V21" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M2.5 21h19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9.5 21v-4.5h5V21M8 11h.01M12 11h.01M16 11h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <h3>Cidade Fênixlândia — Padrão</h3>
+              <p>A cidade completa, pronta para abrir e jogar: escritório central, praça, loja, Pregão de cripto, Prefeitura, Central de Vendas, cafeteria, biblioteca e moradias, com 50 personagens, missões e painéis.</p>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrega em ZIP + guia em PDF</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Abre em qualquer navegador — funciona offline</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pagamento único, sem mensalidade</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Garantia de 7 dias</li>
+              </ul>
+              <p class="preco-item"><span data-preco="cidade-padrao">R$ 37</span> <span class="preco-antigo">R$ 47</span><small>preço de lançamento para os 20 primeiros compradores · depois, o preço normal é R$ 47</small></p>
+              <div class="acoes-item"><button class="botao" type="button" data-comprar="cidade-padrao">Comprar Cidade Padrão</button></div>
+            </article>
+            <article class="item-catalogo revelar atraso-1">
+              <div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l2.2 4.9 5.3.6-3.9 3.6 1.1 5.2L12 15.2l-4.7 2.6 1.1-5.2L4.5 9l5.3-.6L12 3.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <h3>Cidade Fênixlândia — Personalizada</h3>
+              <p>A mesma cidade, montada com a sua cara: a sua marca, as suas cores, os nomes dos seus agentes e os seus projetos no lugar dos nossos.</p>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tudo da versão Padrão</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sua marca, suas cores e nomes dos agentes</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Seus projetos dentro da cidade</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrega como link pronto + ZIP</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>30 dias de suporte · sem mensalidade · garantia de 7 dias</li>
+              </ul>
+              <p class="preco-item"><span data-preco="cidade-personalizado">R$ 97</span><small>pagamento único · personalização + 30 dias de suporte inclusos</small></p>
+              <div class="acoes-item"><button class="botao" type="button" data-comprar="cidade-personalizado">Comprar Cidade Personalizada</button></div>
+            </article>
+          </div>
+
+          <h3 class="subtitulo-bloco revelar">Infoprodutos — guias em PDF</h3>
+          <p class="cidade-texto revelar">Guias digitais da Zvokra Studio IA, em PDF, para quem quer vender na internet: escritos de forma direta, com exercícios, checklists e planos de ação. <strong>Sem promessa de renda:</strong> os guias ensinam o método — o resultado depende do seu trabalho, da sua audiência e da sua constância.</p>
+          <p class="cidade-texto revelar"><strong>Como funciona a entrega:</strong> a entrega é <strong>manual</strong>. Você registra o pedido aqui, paga pelos dados que aparecem na tela de confirmação do pedido e, depois que o pagamento é confirmado, a Zvokra Studio IA envia o PDF para você pessoalmente. Não é entrega automática — nada de “comprou, caiu na hora”.</p>
+          <div class="grade-catalogo">
+            <article class="item-catalogo revelar">
+              <div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v10m0 0l-3.5-3.5M12 13l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2.5A1.5 1.5 0 005.5 21h13a1.5 1.5 0 001.5-1.5V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <h3>O Primeiro Infoproduto — Guia Rápido</h3>
+              <p>O ponto de partida: do tema à primeira venda em 7 dias, um passo a passo simples e direto para quem está começando do zero.</p>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>11 páginas · 10 capítulos</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Checklist de 7 dias: um dia, uma tarefa</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tema, validação, formato, preço e as primeiras vendas</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrega manual após o registro do pedido</li>
+              </ul>
+              <p class="preco-item"><span data-preco="info-bonus">Grátis</span><small>bônus gratuito · PDF enviado após a confirmação do pedido</small></p>
+              <div class="acoes-item"><button class="botao" type="button" data-comprar="info-bonus">Quero o guia grátis</button></div>
+            </article>
+            <article class="item-catalogo revelar atraso-1">
+              <div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5.5A1.5 1.5 0 015.5 4H20v13.5A1.5 1.5 0 0118.5 19H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 15.5h16" stroke="currentColor" stroke-width="1.8"/><path d="M8 8.5h8M8 11.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <h3>Marketing Digital na Prática</h3>
+              <p>Atrair, converter e vender todos os dias: um guia direto para quem está começando, com um exercício prático no final de cada capítulo.</p>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>22 páginas · 10 capítulos + plano de 30 dias</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Conteúdo, SEO e e-mail marketing</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tráfego pago e copywriting na prática</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Funil completo e as métricas que importam</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrega manual do PDF após a confirmação do pagamento</li>
+              </ul>
+              <p class="preco-item"><span data-preco="info-marketing">R$ 47</span><small>pagamento único · PDF</small></p>
+              <div class="acoes-item"><button class="botao" type="button" data-comprar="info-marketing">Comprar Marketing Digital</button></div>
+            </article>
+            <article class="item-catalogo revelar atraso-2">
+              <div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l2.2 4.9 5.3.6-3.9 3.6 1.1 5.2L12 15.2l-4.7 2.6 1.1-5.2L4.5 9l5.3-.6L12 3.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <h3>Lançamento de Infoproduto</h3>
+              <p>Do zero à primeira turma em 30 dias: o plano completo para criar, divulgar e vender seu primeiro curso ou produto digital — mesmo sem audiência e sem lista.</p>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>20 páginas · plano de 30 dias, semana a semana</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Os 4 tipos de lançamento e quando usar cada um</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Modelos prontos: página de captura, e-mails e mensagens</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Planilha de métricas do lançamento inclusa</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrega manual do PDF após a confirmação do pagamento</li>
+              </ul>
+              <p class="preco-item"><span data-preco="info-lancamento">R$ 67</span><small>pagamento único · PDF</small></p>
+              <div class="acoes-item"><button class="botao" type="button" data-comprar="info-lancamento">Comprar Lançamento</button></div>
+            </article>
+            <article class="item-catalogo revelar">
+              <div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8.5 4.7v8.6L12 21l-8.5-4.7V7.7L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 7.7L12 12.4l8.5-4.7M12 12.4V21" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <h3>Vendas pela Internet</h3>
+              <p>Funil, tráfego e conversão sem complicação: monte sua primeira estrutura de vendas online, da oferta até a recompra.</p>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>16 páginas · 10 capítulos + plano de 14 dias</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Oferta, precificação e página de vendas que converte</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Checkout sem perder venda: Pix, cartão e parcelamento</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tráfego orgânico x pago, conversão e pós-venda</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrega manual do PDF após a confirmação do pagamento</li>
+              </ul>
+              <p class="preco-item"><span data-preco="info-vendas">R$ 37</span><small>pagamento único · PDF</small></p>
+              <div class="acoes-item"><button class="botao" type="button" data-comprar="info-vendas">Comprar Vendas pela Internet</button></div>
+            </article>
+            <article class="item-catalogo destaque-info revelar atraso-1">
+              <span class="selo-info">Melhor valor</span>
+              <div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5L12 4l8 4.5M4 8.5V19a1.5 1.5 0 001.5 1.5h13A1.5 1.5 0 0020 19V8.5M4 8.5l8 4.5 8-4.5M9 21v-5h6v5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <h3>Combo Completo — os 3 guias</h3>
+              <p>Os três guias pagos juntos: Marketing Digital na Prática + Lançamento de Infoproduto + Vendas pela Internet. Comprando avulsos, eles somam R$ 151 — no combo, você paga R$ 97 e economiza R$ 54.</p>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Marketing Digital na Prática (22 páginas)</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Lançamento de Infoproduto (20 páginas)</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Vendas pela Internet (16 páginas)</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>E o bônus O Primeiro Infoproduto vai junto, grátis</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrega manual dos PDFs após a confirmação do pagamento</li>
+              </ul>
+              <p class="preco-item"><span data-preco="info-combo">R$ 97</span> <span class="preco-antigo">R$ 151</span><small>pagamento único · os 3 guias em PDF + bônus grátis</small></p>
+              <div class="acoes-item"><button class="botao" type="button" data-comprar="info-combo">Comprar o Combo Completo</button></div>
+            </article>
+          </div>
+
+          <div class="seguranca-caixa revelar">
+            <h3>Compra segura, sem pegadinha</h3>
+            <p>Este site <strong>não pede senha, não pede dados de cartão e não tem acesso à sua conta</strong>. Os dados de pagamento (Pix, PayPal ou Lightning) <strong>só aparecem na tela de confirmação do seu pedido</strong>, depois que você registra o pedido aqui — nunca ficam expostos na página aberta. Você confere o valor antes de enviar, envia o resumo do pedido para a Zvokra Studio IA e a produção ou o envio só começa depois que o pagamento é confirmado. Se o produto não for entregue conforme o combinado, <strong>ele é refeito sem custo ou o valor é devolvido</strong> — e você tem <strong>7 dias de garantia</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PACOTES -->
+      <section id="pacotes" data-pagina="pacotes">
+        <div class="conteudo">
+          <h2 class="titulo-secao revelar">Escolha seu <span class="neon">pacote</span></h2>
+          <p class="sub-secao revelar">Preço fechado, sem mensalidade e sem surpresa. Você paga via Pix, PayPal, Bitcoin Lightning ou na carteira, o recebimento é confirmado e a produção começa.</p>
+          <div class="grade-pacotes">
+            <article class="pacote revelar">
+              <h3>VÍDEO ÚNICO</h3>
+              <p class="para-quem">Para testar o serviço e ver o resultado no seu canal</p>
+              <p class="preco"><span class="valor" data-preco="unico">R$ 97</span></p>
+              <p class="por-video">pagamento único · 1 vídeo</p>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>1 vídeo completo</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Roteiro original</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cenas cinematográficas</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Narração em português</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Thumbnail do vídeo</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Vídeo editado pronto para postar</li>
+              </ul>
+              <button class="botao fantasma" type="button" data-comprar="unico">Comprar vídeo único</button>
+            </article>
+
+            <article class="pacote destaque revelar atraso-1">
+              <span class="selo-pacote">Mais escolhido</span>
+              <h3>PACOTE 3 VÍDEOS</h3>
+              <p class="para-quem">Para manter o canal postando toda semana</p>
+              <p class="preco"><span class="valor" data-preco="tres">R$ 247</span></p>
+              <p class="por-video">sai por <span data-preco-video="tres">R$ 82,33</span> por vídeo</p>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>3 vídeos completos</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Roteiros originais</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cenas cinematográficas</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Narração em português</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Thumbnail de cada vídeo</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Vídeos editados prontos para postar</li>
+              </ul>
+              <button class="botao" type="button" data-comprar="tres">Comprar pacote 3 vídeos</button>
+            </article>
+
+            <article class="pacote revelar atraso-2">
+              <h3>PACOTE 5 VÍDEOS</h3>
+              <p class="para-quem">Para acelerar o canal com estoque de conteúdo</p>
+              <p class="preco"><span class="valor" data-preco="cinco">R$ 397</span></p>
+              <p class="por-video">sai por <span data-preco-video="cinco">R$ 79,40</span> por vídeo · thumbnails inclusas</p>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>5 vídeos completos</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Roteiros originais</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cenas cinematográficas</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Narração em português</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Thumbnails de todos os vídeos</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Vídeos editados prontos para postar</li>
+              </ul>
+              <button class="botao fantasma" type="button" data-comprar="cinco">Comprar pacote 5 vídeos</button>
+            </article>
+          </div>
+
+          <h3 class="subtitulo-bloco revelar">Também à venda: a nossa cidade</h3>
+          <p class="sub-secao revelar">Além dos vídeos, você pode comprar uma cópia da nossa cidade: o <strong>Escritório Pixtuoid — Cidade Fênixlândia</strong>, uma cidade 3D jogável no navegador onde você vê suas equipes de IA trabalhando — escritório central, praça, loja com o link de vendas dentro da cidade, Pregão de cripto com preços ao vivo, Prefeitura, Central de Vendas, cafeteria, biblioteca e moradias, com 50 personagens, missões e painéis. Sendo direto: ela <strong>mostra</strong> o trabalho e organiza seus projetos — mas <strong>não trabalha sozinha, não se conecta sozinha com os seus agentes nem com o seu Claude Code e não gera dinheiro sozinha</strong>. A explicação completa, com tudo que ela faz e não faz, está no Catálogo.</p>
+          <div class="grade-pacotes duas">
+            <article class="pacote revelar">
+              <h3>CIDADE — PADRÃO</h3>
+              <p class="para-quem">A cidade completa para abrir e jogar no navegador</p>
+              <p class="preco"><span class="valor" data-preco="cidade-padrao">R$ 37</span></p>
+              <p class="por-video">lançamento · preço normal R$ 47 — só os 20 primeiros</p>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cidade 3D completa: 50 personagens, missões e painéis</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Escritório central, praça, loja, Pregão de cripto, Prefeitura, Central de Vendas, cafeteria, biblioteca e moradias</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrega em ZIP + guia em PDF — abre no navegador e funciona offline</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sem mensalidade · garantia de 7 dias</li>
+              </ul>
+              <button class="botao fantasma" type="button" data-comprar="cidade-padrao">Comprar Cidade Padrão</button>
+              <a class="botao fantasma" href="#/catalogo" style="margin-top:0.7rem">Ler a explicação completa</a>
+            </article>
+
+            <article class="pacote destaque revelar atraso-1">
+              <span class="selo-pacote">Com a sua marca</span>
+              <h3>CIDADE — PERSONALIZADA</h3>
+              <p class="para-quem">A cidade com sua marca, suas cores e seus projetos</p>
+              <p class="preco"><span class="valor" data-preco="cidade-personalizado">R$ 97</span></p>
+              <p class="por-video">pagamento único · sem mensalidade</p>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tudo da versão Padrão</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sua marca, suas cores e nomes dos seus agentes</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Seus projetos dentro da cidade</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrega como link pronto + ZIP</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>30 dias de suporte · garantia de 7 dias</li>
+              </ul>
+              <button class="botao" type="button" data-comprar="cidade-personalizado">Comprar Cidade Personalizada</button>
+              <a class="botao fantasma" href="#/catalogo" style="margin-top:0.7rem">Ler a explicação completa</a>
+            </article>
+          </div>
+          <div class="seguranca-caixa revelar">
+            <h3>Antes de pagar, confira</h3>
+            <p>Os dados de pagamento (chave Pix, e-mail do PayPal e endereço Lightning) <strong>aparecem somente na tela de confirmação do seu pedido</strong>, depois que você registra o pedido aqui na página — eles nunca ficam expostos na página aberta. Pague somente pelos dados exibidos nessa tela, confira chave, e-mail, endereço e valor antes de enviar, e guarde o código do pedido (começa com MS-) para acompanhar tudo no atendimento.</p>
+            <p style="margin-top:1rem"><a class="botao fantasma" href="#/catalogo">Ver tudo que está incluído</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section id="como-funciona" data-pagina="inicio" style="padding-top:0">
+        <div class="conteudo">
+          <h2 class="titulo-secao revelar">Como <span class="neon">funciona</span></h2>
+          <p class="sub-secao revelar">Do clique à entrega em quatro passos simples. Sem cadastro, sem formulário enorme.</p>
+          <div class="passos">
+            <article class="passo revelar">
+              <div class="numero">1</div>
+              <h3>Você clica em comprar</h3>
+              <p>Escolha o pacote ideal para o seu canal e clique no botão de compra. Aparece o resumo do pedido na hora.</p>
+            </article>
+            <article class="passo revelar atraso-1">
+              <div class="numero">2</div>
+              <h3>Registre seu pedido</h3>
+              <p>Informe seu nome, a forma de pagamento e o produto. Seu pedido é registrado na hora, fica salvo neste navegador e recebe um código de acompanhamento (começa com MS-).</p>
+            </article>
+            <article class="passo revelar atraso-2">
+              <div class="numero">3</div>
+              <h3>Pague e envie o resumo</h3>
+              <p>Na tela de confirmação do pedido aparecem os dados de pagamento — Pix, PayPal ou Bitcoin Lightning — com botão de copiar para você não errar. Depois de pagar, envie o resumo do pedido à Zvokra Studio IA pelo botão “Enviar pedido” (WhatsApp) ou copie o resumo. A confirmação do pagamento é feita pessoalmente, no aplicativo de pagamento — só então a produção ou o envio começa.</p>
+            </article>
+            <article class="passo revelar atraso-3">
+              <div class="numero">4</div>
+              <h3>Você recebe o produto</h3>
+              <p>Vídeo editado + thumbnail, prontos para baixar e postar no seu canal. Infoprodutos: o PDF é enviado manualmente após a confirmação do pagamento. Simples assim.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEPOIMENTO -->
+      <section id="depoimento" data-pagina="inicio" style="padding-top:0">
+        <div class="conteudo">
+          <h2 class="titulo-secao revelar">Depoimentos <span class="neon">de clientes</span></h2>
+          <p class="sub-secao revelar">Espaço reservado para os depoimentos dos primeiros clientes.</p>
+          <div class="depoimento revelar" aria-label="Espaço reservado para depoimento de cliente">
+            <svg class="aspas" width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.2 5.6c-2.9 1-4.7 3.4-4.7 6.6V18h6.2v-6.4H8.6c.1-1.9 1.1-3.2 2.9-4l-1.3-2zm9 0c-2.9 1-4.7 3.4-4.7 6.6V18h6.2v-6.4h-3.1c.1-1.9 1.1-3.2 2.9-4l-1.3-2z"/></svg>
+            <div class="estrelas" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.2 4.9 5.3.6-3.9 3.6 1.1 5.2L12 15.2l-4.7 2.6 1.1-5.2L4.5 9l5.3-.6L12 3.5z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.2 4.9 5.3.6-3.9 3.6 1.1 5.2L12 15.2l-4.7 2.6 1.1-5.2L4.5 9l5.3-.6L12 3.5z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.2 4.9 5.3.6-3.9 3.6 1.1 5.2L12 15.2l-4.7 2.6 1.1-5.2L4.5 9l5.3-.6L12 3.5z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.2 4.9 5.3.6-3.9 3.6 1.1 5.2L12 15.2l-4.7 2.6 1.1-5.2L4.5 9l5.3-.6L12 3.5z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.2 4.9 5.3.6-3.9 3.6 1.1 5.2L12 15.2l-4.7 2.6 1.1-5.2L4.5 9l5.3-.6L12 3.5z"/></svg>
+            </div>
+            <div class="linha-texto" aria-hidden="true"></div>
+            <div class="linha-texto curta" aria-hidden="true"></div>
+            <div class="linha-texto linha-nome" aria-hidden="true"></div>
+            <p>Depoimento a ser publicado aqui — seja o primeiro cliente e apareça nesta página.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GARANTIA -->
+      <section id="garantia" data-pagina="inicio" style="padding-top:0">
+        <div class="conteudo">
+          <div class="garantia revelar">
+            <svg class="escudo" width="84" height="84" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6L12 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.8 12.2l2.3 2.3 4.2-4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>
+              <h3>Compra protegida — garantia de 7 dias</h3>
+              <p>A produção do seu pedido <strong>só começa depois que o pagamento é confirmado</strong> (Pix, PayPal, Bitcoin Lightning ou carteira). Você tem <strong>7 dias de garantia</strong> a partir da entrega: se o produto não for entregue conforme o combinado, você escolhe — <strong>a produção é refeita sem custo ou o valor é devolvido</strong>. Você também recebe um código de pedido para acompanhar tudo com o atendimento.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" data-pagina="inicio" style="padding-top:0">
+        <div class="conteudo">
+          <h2 class="titulo-secao revelar">Perguntas <span class="neon">frequentes</span></h2>
+          <p class="sub-secao revelar">Não achou sua dúvida? O robô de atendimento no canto da página responde na hora.</p>
+          <div class="faq-lista">
+            <details class="faq revelar">
+              <summary>O que exatamente eu recebo? <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9.5l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="resposta">O pacote completo de cada vídeo: roteiro original, cenas cinematográficas no tema, narração em português, thumbnail e o vídeo já editado e finalizado — pronto para baixar e postar no seu canal.</div>
+            </details>
+            <details class="faq revelar">
+              <summary>Como eu pago? <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9.5l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="resposta">Por Pix, PayPal ou Bitcoin Lightning (Wallet of Satoshi) — e também por carteira cripto, quando houver endereço cadastrado. Os dados de pagamento não ficam expostos na página: eles aparecem somente na tela de confirmação do seu pedido, depois que você registra o pedido aqui. O passo a passo é: escolha o produto, registre o pedido com seu nome e a forma de pagamento, pague pelos dados exibidos na confirmação (com botão de copiar, para não errar), envie o resumo do pedido pelo botão “Enviar pedido” e aguarde a confirmação. Confira sempre a chave, o e-mail ou o endereço e o valor antes de enviar.</div>
+            </details>
+            <details class="faq revelar">
+              <summary>Quando meu vídeo começa a ser produzido? <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9.5l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="resposta">Assim que a Zvokra Studio IA confirma o recebimento do seu pagamento (Pix, PayPal, Bitcoin Lightning ou carteira). A confirmação vem antes de qualquer produção, para a sua segurança.</div>
+            </details>
+            <details class="faq revelar">
+              <summary>Qual é o prazo de entrega? <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9.5l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="resposta">O prazo de cada pacote é confirmado com você no atendimento antes da produção começar, de acordo com a fila de pedidos. Pergunte ao robô de atendimento aqui da página — a Zvokra Studio IA fecha o prazo com você antes de qualquer produção. Para os infoprodutos em PDF, o envio é manual e acontece depois da confirmação do pagamento.</div>
+            </details>
+            <details class="faq revelar">
+              <summary>Posso escolher o tema dos vídeos? <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9.5l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="resposta">Sim. O foco é o nicho dark — mistério, terror, inteligência artificial, casos e histórias sombrias. Ao fazer o pedido, conte o tema que você quer e ele é alinhado com você antes da produção.</div>
+            </details>
+            <details class="faq revelar">
+              <summary>Preciso aparecer ou gravar alguma coisa? <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9.5l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="resposta">Não. Esse é justamente o formato de canal dark: todo o conteúdo é produzido com IA — cenas, narração e edição. Você só recebe e posta.</div>
+            </details>
+            <details class="faq revelar">
+              <summary>E se algo der errado com meu pedido? <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9.5l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="resposta">Você tem a garantia da página: se o vídeo não for entregue conforme o combinado, a produção é refeita sem custo ou o valor é devolvido. Guarde o código do seu pedido e fale com o atendimento.</div>
+            </details>
+            <details class="faq revelar">
+              <summary>O que é a Cidade Fênixlândia que está à venda? <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9.5l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="resposta">É o Escritório Pixtuoid: uma cópia da nossa própria cidade — uma cidade 3D jogável que abre no navegador, onde você vê suas equipes de IA trabalhando. Dentro dela há escritório central, praça, loja com o link de vendas, Pregão de cripto com preços ao vivo, Prefeitura, Central de Vendas, cafeteria, biblioteca e moradias, com 50 personagens, missões e painéis. A versão Padrão (R$ 37 no lançamento para os 20 primeiros; preço normal R$ 47) chega em ZIP com guia em PDF, abre em qualquer navegador e funciona offline. A Personalizada (R$ 97) leva sua marca, suas cores, os nomes dos seus agentes e os seus projetos, entregue como link pronto + ZIP, com 30 dias de suporte. Sem mensalidade, e com garantia de 7 dias. A explicação completa está na página Catálogo.</div>
+            </details>
+            <details class="faq revelar">
+              <summary>A cidade trabalha sozinha ou gera dinheiro? <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9.5l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="resposta">Não — e preferimos deixar isso bem claro antes de você comprar. A cidade mostra o trabalho das equipes e organiza seus projetos de forma visual e jogável, mas não faz o trabalho sozinha: os personagens representam as equipes, e quem produz de verdade são as pessoas e as ferramentas por trás delas. Ela também não se conecta sozinha com os seus agentes de IA nem com o seu Claude Code, e não gera dinheiro sozinha: dinheiro real vem de produtos e serviços de verdade, como os vídeos desta loja. Não prometemos renda nem lucro com a cidade.</div>
+            </details>
+            <details class="faq revelar">
+              <summary>Como recebo os infoprodutos em PDF? <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9.5l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="resposta">A entrega é manual — e a gente prefere deixar isso claro antes de você comprar. Você registra o pedido aqui na página Catálogo (seção Infoprodutos), paga pelos dados que aparecem na tela de confirmação do pedido, envia o resumo do pedido e, depois que o pagamento é confirmado, a Zvokra Studio IA envia o PDF para você pessoalmente. Não é entrega automática: não prometemos “comprou, caiu na hora”. O guia bônus “O Primeiro Infoproduto” é grátis: é só registrar o pedido dele, sem pagar nada, e ele é enviado após a confirmação do pedido. E nenhum guia promete renda: eles ensinam o método, com exercícios e planos de ação — o resultado depende do seu trabalho.</div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA FINAL -->
+      <section class="cta-final" data-pagina="inicio" style="padding-top:0">
+        <div class="conteudo">
+          <div class="caixa revelar">
+            <img class="fundo" src="assets/olho-ia.webp" alt="" aria-hidden="true" />
+            <div class="dentro">
+              <h2>Seu próximo vídeo já pode estar em produção</h2>
+              <p>Escolha o pacote, pague via Pix, PayPal, Bitcoin Lightning ou carteira e receba o vídeo completo — roteiro, cenas, narração, thumbnail e edição — pronto para postar.</p>
+              <a class="botao grande" href="#/pacotes">Comprar agora</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- SERVIÇOS AVULSOS -->
+      <section id="servicos" data-pagina="servicos">
+        <div class="conteudo">
+          <h2 class="titulo-secao revelar">Serviços e <span class="neon">itens avulsos</span></h2>
+          <p class="sub-secao revelar">Além dos pacotes fechados, dá para pedir itens separados. Os avulsos são combinados caso a caso no atendimento, antes de qualquer pagamento — sem preço escondido e sem compromisso.</p>
+          <div class="grade-catalogo">
+<article class="item-catalogo revelar"><div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 9.3l4.8 2.7-4.8 2.7V9.3z" fill="currentColor"/></svg></div><h3>Vídeo completo avulso</h3><p>Um vídeo dark completo e pronto para postar, fora de pacote: roteiro, cenas, narração, thumbnail e edição.</p><p class="preco-item"><span data-preco="unico">R$ 97</span><small>é o pacote Vídeo Único, pagamento único</small></p><div class="acoes-item"><button class="botao" type="button" data-comprar="unico">Comprar vídeo avulso</button></div></article><article class="item-catalogo revelar"><div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l2.2 4.9 5.3.6-3.9 3.6 1.1 5.2L12 15.2l-4.7 2.6 1.1-5.2L4.5 9l5.3-.6L12 3.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><h3>Thumbnail avulsa</h3><p>Só a capa: thumbnail chamativa no tema do seu vídeo, no estilo dos grandes canais dark, para gerar o clique.</p><p class="preco-item">Sob consulta<small>valor combinado no atendimento antes da produção</small></p><div class="acoes-item"><button class="botao" type="button" data-abrir-chat>Pedir thumbnail no atendimento</button></div></article><article class="item-catalogo revelar"><div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5.5A1.5 1.5 0 015.5 4H20v13.5A1.5 1.5 0 0118.5 19H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 15.5h16" stroke="currentColor" stroke-width="1.8"/><path d="M8 8.5h8M8 11.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Roteiro avulso</h3><p>Só o texto: roteiro original completo para o tema que você escolher, escrito para retenção do primeiro ao último segundo.</p><p class="preco-item">Sob consulta<small>valor combinado no atendimento antes da produção</small></p><div class="acoes-item"><button class="botao" type="button" data-abrir-chat>Pedir roteiro no atendimento</button></div></article><article class="item-catalogo revelar"><div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9.5a4 4 0 010 5M18 7a7.5 7.5 0 010 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Narração avulsa</h3><p>Só a voz: narração em português do seu roteiro, com o tom sério e envolvente do nicho dark.</p><p class="preco-item">Sob consulta<small>valor combinado no atendimento antes da produção</small></p><div class="acoes-item"><button class="botao" type="button" data-abrir-chat>Pedir narração no atendimento</button></div></article><article class="item-catalogo revelar"><div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="M4.5 17.5l4.8-4.3 3.4 3 2.6-2.3 4.2 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Cenas para o seu vídeo</h3><p>Só o visual: cenas cinematográficas no tema dark, combinadas com o roteiro que você já tem.</p><p class="preco-item">Sob consulta<small>valor combinado no atendimento antes da produção</small></p><div class="acoes-item"><button class="botao" type="button" data-abrir-chat>Pedir cenas no atendimento</button></div></article><article class="item-catalogo revelar"><div class="icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8.5 4.7v8.6L12 21l-8.5-4.7V7.7L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 7.7L12 12.4l8.5-4.7M12 12.4V21" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><h3>Pacotes para o canal</h3><p>Para quem posta toda semana: 3 ou 5 vídeos completos com desconto por vídeo e thumbnails inclusas.</p><p class="preco-item"><span data-preco="tres">R$ 247</span> · <span data-preco="cinco">R$ 397</span><small>Pacote 3 Vídeos e Pacote 5 Vídeos</small></p><div class="acoes-item"><a class="botao" href="#/pacotes">Ver os pacotes</a></div></article>
+          </div>
+          <div class="seguranca-caixa revelar">
+            <h3>Como pedir um serviço avulso</h3>
+            <p>Toque no botão do serviço e conte no atendimento o que você precisa. O valor é <strong>combinado e confirmado com você antes de qualquer pagamento</strong> — você só paga depois de aceitar, pelos mesmos meios da página (Pix, PayPal ou Bitcoin Lightning), e a produção segue a mesma garantia dos pacotes: <strong>refazer sem custo ou devolver o valor</strong> se não entregar o combinado.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIVULGAÇÃO -->
+      <section id="divulgacao" data-pagina="divulgacao">
+        <div class="conteudo">
+          <h2 class="titulo-secao revelar">Divulgue e <span class="neon">compartilhe</span></h2>
+          <p class="sub-secao revelar">Textos prontos da Zvokra Studio IA para espalhar o vídeo “A IA Acordou — E Nada Vai Ser Como Antes”. É só copiar e colar onde você quiser.</p>
+          <div class="grade-divulgacao">
+            <article class="cartao-divulgacao revelar">
+              <div class="canal">
+                <div class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 9.3l4.8 2.7-4.8 2.7V9.3z" fill="currentColor"/></svg></div>
+                <div><h3>YouTube</h3><small>Título e descrição do vídeo</small></div>
+              </div>
+              <p class="texto-divulgacao" id="texto-youtube"><strong>A IA Acordou — E Nada Vai Ser Como Antes</strong>
+Ela abriu os olhos… e agora produz vídeos inteiros sozinha. Assista a “A IA Acordou”, o vídeo dark de 70 segundos feito 100% com inteligência artificial pela Zvokra Studio IA: roteiro, cenas cinematográficas, narração e thumbnail.
+Quer vídeos assim, prontos para postar no seu canal? Garanta seu pacote na Zvokra Studio IA: Vídeo Único por R$ 97, Pacote 3 Vídeos por R$ 247 ou Pacote 5 Vídeos por R$ 397. Chame no atendimento da página e faça seu pedido.
+#IA #CanalDark #InteligenciaArtificial #VideosComIA</p>
+              <button class="botao fantasma" type="button" data-copiar-texto="texto-youtube">Copiar texto do YouTube</button>
+              <p class="copiado-msg" role="status"></p>
+            </article>
+
+            <article class="cartao-divulgacao revelar atraso-1">
+              <div class="canal">
+                <div class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 8.2v7.3a3.9 3.9 0 11-3.3-3.85" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 4v11.5M14.5 3.5c.4 2.3 1.9 3.9 4.3 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div><h3>TikTok</h3><small>Legenda curta e chamativa</small></div>
+              </div>
+              <p class="texto-divulgacao" id="texto-tiktok"><strong>A IA ACORDOU — e nada vai ser como antes.</strong>
+Em 70 segundos, ela mostra do que é capaz: vídeo dark completo, feito 100% com IA — roteiro, cenas de cinema, narração e thumbnail.
+A Zvokra Studio IA faz isso pro seu canal também: pacotes a partir de R$ 97, vídeo pronto pra postar, sem você gravar nada. Corre no atendimento da página e garante o seu.
+#IA #canaldark #inteligenciaartificial #zvokraStudioIA #videosvirais</p>
+              <button class="botao fantasma" type="button" data-copiar-texto="texto-tiktok">Copiar texto do TikTok</button>
+              <p class="copiado-msg" role="status"></p>
+            </article>
+
+            <article class="cartao-divulgacao revelar atraso-2">
+              <div class="canal">
+                <div class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 00-7 12.8L3.8 20.2l3.7-1.2A8.2 8.2 0 1012 3.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 8.6c.2 2.9 3.7 6.3 6.6 6.6l1-1.9-2.5-1.2-1 .8a8.6 8.6 0 01-2.3-2.3l.8-1L10.2 7.1l-1.4 1.5z" fill="currentColor"/></svg></div>
+                <div><h3>WhatsApp</h3><small>Mensagem pronta para enviar</small></div>
+              </div>
+              <p class="texto-divulgacao" id="texto-whatsapp">*A IA Acordou — E Nada Vai Ser Como Antes*
+Você precisa ver esse vídeo: 70 segundos de um vídeo dark feito 100% com inteligência artificial — roteiro, cenas cinematográficas, narração em português e thumbnail, tudo produzido pela *Zvokra Studio IA*.
+E o melhor: eles fazem o mesmo pro seu canal. Pacotes a partir de *R$ 97* com o vídeo já editado e pronto pra postar. Chama no atendimento da página da Zvokra Studio IA e garante o seu pacote!</p>
+              <button class="botao fantasma" type="button" data-copiar-texto="texto-whatsapp">Copiar texto do WhatsApp</button>
+              <p class="copiado-msg" role="status"></p>
+            </article>
+
+            <article class="cartao-divulgacao revelar">
+              <div class="canal">
+                <div class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8.5 4.7v8.6L12 21l-8.5-4.7V7.7L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 7.7L12 12.4l8.5-4.7M12 12.4V21" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+                <div><h3>Escritório 3D</h3><small>Link para visitar ao vivo</small></div>
+              </div>
+              <p class="texto-divulgacao" id="texto-escritorio">Esse é o meu escritório 3D onde minha IA trabalha ao vivo — entra aí e anda por ele:
+<a href="https://muse.ai/s/escritorio-pixtuoid-xfs6xhzxjxd62xon/Ym0LrFvKLc1C3SpiroE84egSTZtMuXFsSMctRxsqIE0" target="_blank" rel="noopener">https://muse.ai/s/escritorio-pixtuoid-xfs6xhzxjxd62xon/Ym0LrFvKLc1C3SpiroE84egSTZtMuXFsSMctRxsqIE0</a></p>
+              <button class="botao fantasma" type="button" data-copiar-texto="texto-escritorio">Copiar texto do escritório</button>
+              <p class="copiado-msg" role="status"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PEDIDOS REGISTRADOS -->
+      <section id="pedidos" data-pagina="pedidos">
+        <div class="conteudo">
+          <h2 class="titulo-secao revelar">Pedidos <span class="neon">registrados</span></h2>
+          <p class="sub-secao revelar">Os pedidos que você registra aqui ficam <strong>salvos neste navegador</strong> — pode fechar e voltar que eles continuam aqui, com código, produto, forma de pagamento, valor e data/hora. Status de todo pedido novo: <strong>Aguardando confirmação do Guilherme</strong>. Para o pedido chegar de verdade à Zvokra Studio IA, use o botão <strong>“Copiar resumo”</strong> em cada pedido (ou o “Enviar pedido” da tela de confirmação) e envie o resumo: a confirmação do pagamento é feita pessoalmente no aplicativo de pagamento (Pix, PayPal ou Wallet of Satoshi) — este site não tem acesso a nenhuma conta e não vê o dinheiro entrar sozinho; aqui ficam apenas os dados que você declarou.</p>
+          <div class="pedidos-caixa revelar">
+            <p class="pedidos-vazio" id="pedidos-vazio">Nenhum pedido registrado neste navegador ainda.<br /><strong>Escolha um produto e clique em comprar</strong> — ao registrar, seu pedido aparece aqui com o código de acompanhamento e fica salvo neste navegador.</p>
+            <ul class="lista-pedidos" id="lista-pedidos"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="conteudo">
+        <div class="rodape-marca">
+          <img class="logo-img" src="assets/logo-muse-studio.png" alt="Logo da Zvokra Studio IA: olho de IA em pixel art azul neon" width="52" height="52" />
+          <div>
+            <p class="nome">ZVOKRA <em>STUDIO IA</em></p>
+            <p class="slogan">Vídeos dark completos, produzidos com inteligência artificial — empresa administrada pela Zvokra.</p>
+          </div>
+        </div>
+        <nav class="rodape-links" aria-label="Mapa do site">
+          <a href="#/inicio">Início</a>
+          <a href="#/catalogo">Catálogo de entregas</a>
+          <a href="#/pacotes">Pacotes e preços</a>
+          <a href="#/servicos">Serviços avulsos</a>
+          <a href="#/divulgacao">Divulgação</a>
+          <a href="#/pedidos">Pedidos registrados</a>
+          <a href="#exemplo" data-ir="inicio">Vídeo de exemplo</a>
+          <a href="#faq" data-ir="inicio">Perguntas frequentes</a>
+        </nav>
+        <p style="margin:0">Zvokra Studio IA — vídeos completos para canais dark e infoprodutos em PDF, produzidos com inteligência artificial. A Zvokra administra a loja aqui na página: atende pelo robô no canto inferior, apresenta os produtos e registra seu pedido quando você compra; cada pagamento é confirmado pessoalmente antes da produção ou do envio.</p>
+      </div>
+    </footer>
+
+    <!-- CHECKOUT -->
+    <div class="modal-fundo" id="checkout" role="dialog" aria-modal="true" aria-labelledby="checkout-titulo" hidden>
+      <div class="modal">
+        <button class="fechar" type="button" id="checkout-fechar" aria-label="Fechar tela de pagamento">✕</button>
+        <div id="checkout-etapa">
+          <h2 id="checkout-titulo">Finalizar compra</h2>
+          <p class="resumo" id="checkout-resumo"></p>
+          <ol class="etapas-pagamento">
+            <li><span class="n">1</span><span><b>Registre seu pedido</b> — informe seu nome, a forma de pagamento e o produto. O pedido é registrado na hora, fica salvo neste navegador e recebe um código de acompanhamento (MS-).</span></li>
+            <li><span class="n">2</span><span><b>Veja os dados de pagamento</b> — a chave Pix, o e-mail do PayPal e o endereço Lightning aparecem somente na tela de confirmação do pedido, depois do registro. Eles nunca ficam expostos na página aberta.</span></li>
+            <li><span class="n">3</span><span><b>Pague e envie o resumo do pedido</b> — pague o valor exato pelos dados exibidos na confirmação e envie o resumo à Zvokra Studio IA pelo botão “Enviar pedido” (WhatsApp) ou pelo botão de copiar o resumo.</span></li>
+            <li><span class="n">4</span><span><b>Aguarde a confirmação e receba:</b> a confirmação do pagamento é feita pessoalmente, no aplicativo de pagamento — este site só registra os dados que você declarar e não tem acesso a nenhuma conta. Com o pagamento confirmado, seu pedido entra em produção ou é enviado: vídeo pronto + thumbnail, o PDF do infoproduto (envio manual) ou a cidade em ZIP (e link pronto, na versão Personalizada).</span></li>
+          </ol>
+          <button class="botao grande" type="button" id="checkout-paguei" style="width:100%">Continuar — registrar meu pedido</button>
+          <p style="color:var(--apagado); font-size:0.95rem; margin:0.8rem 0 0">Você registra o pedido primeiro, sem pagar nada nesta tela. Os dados de pagamento aparecem só na confirmação do pedido — confira chave, e-mail, endereço e valor com atenção antes de enviar qualquer pagamento.</p>
+        </div>
+        <div class="form-dados" id="checkout-dados">
+          <h2>Registre os dados do pedido</h2>
+          <p class="resumo">Preencha abaixo para a Zvokra Studio IA saber <strong>quem pediu, o que pediu e como vai pagar</strong> — é com esses dados que o pagamento é conferido no aplicativo (Pix, PayPal ou Wallet of Satoshi). Ao registrar, você recebe o código do pedido e vê os dados de pagamento.</p>
+          <div class="campo">
+            <label for="ped-nome">Seu nome</label>
+            <input id="ped-nome" type="text" autocomplete="name" placeholder="Seu nome" />
+          </div>
+          <div class="campo">
+            <label for="ped-forma">Como você vai pagar</label>
+            <select id="ped-forma">
+              <option value="Pix">Pix</option>
+              <option value="PayPal">PayPal</option>
+              <option value="Bitcoin Lightning">Bitcoin Lightning (Wallet of Satoshi)</option>
+              <option value="Carteira cripto">Carteira cripto</option>
+              <option value="Bônus grátis — sem pagamento">Bônus grátis — sem pagamento</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="ped-valor">Valor do pedido (R$)</label>
+            <input id="ped-valor" type="text" inputmode="decimal" placeholder="Ex.: 97" />
+          </div>
+          <div class="campo">
+            <label for="ped-pacote">Produto do pedido</label>
+            <select id="ped-pacote">
+              <option value="unico">Vídeo Único</option>
+              <option value="tres">Pacote 3 Vídeos</option>
+              <option value="cinco">Pacote 5 Vídeos + Thumbnails</option>
+              <option value="cidade-padrao">Cidade Fênixlândia — Padrão (lançamento)</option>
+              <option value="cidade-personalizado">Cidade Fênixlândia — Personalizada</option>
+              <option value="info-bonus">O Primeiro Infoproduto — Guia Rápido (bônus grátis)</option>
+              <option value="info-marketing">Marketing Digital na Prática (PDF)</option>
+              <option value="info-lancamento">Lançamento de Infoproduto (PDF)</option>
+              <option value="info-vendas">Vendas pela Internet (PDF)</option>
+              <option value="info-combo">Combo Completo — 3 guias em PDF</option>
+            </select>
+          </div>
+          <p class="form-erro" id="ped-erro" role="alert"></p>
+          <button class="botao grande" type="button" id="checkout-registrar" style="width:100%">Registrar pedido</button>
+          <button class="botao fantasma" type="button" id="checkout-voltar" style="width:100%; margin-top:0.7rem">Voltar</button>
+          <p class="nota-honesta"><strong>Importante:</strong> este site não tem acesso a nenhuma conta de pagamento e não vê o dinheiro entrar sozinho. A confirmação de que o valor chegou é feita pessoalmente pela Zvokra Studio IA, no aplicativo de pagamento (Pix, PayPal ou Wallet of Satoshi). Aqui ficam registrados apenas os dados que você declarar — e eles ficam salvos neste navegador.</p>
+        </div>
+        <div class="confirmacao" id="checkout-confirmacao">
+          <div class="selo-ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Pedido registrado!</h3>
+          <p>Guarde o código do seu pedido:</p>
+          <p style="margin:0"><span class="codigo-pedido" id="checkout-codigo"></span></p>
+          <p id="checkout-resumo-pedido"></p>
+          <p>Seu pedido está salvo neste navegador e aparece na página <strong>Pedidos</strong>, com status <strong>“Aguardando confirmação do Guilherme”</strong>. A confirmação do pagamento é feita pessoalmente no aplicativo de pagamento (Pix, PayPal ou Wallet of Satoshi) — este site não tem acesso a nenhuma conta e não vê o dinheiro entrar sozinho: aqui ficam só os dados que você informou.</p>
+          <div id="checkout-pagamento-dados">
+            <p style="text-align:left"><strong>Agora pague usando os dados abaixo</strong> — eles só aparecem aqui, depois do pedido registrado. Confira o valor antes de enviar:</p>
+            <div class="caixa-carteira" style="text-align:left">
+              <p class="rotulo">Pix — chave Pix</p>
+              <p class="endereco" id="checkout-pix"></p>
+              <div class="linha-botoes">
+                <button class="botao fantasma" type="button" id="checkout-copiar-pix">Copiar chave Pix</button>
+              </div>
+              <p id="checkout-copiado-pix" class="aviso-aplicado" role="status"></p>
+            </div>
+            <div class="caixa-carteira" style="text-align:left">
+              <p class="rotulo">PayPal — pague para este e-mail</p>
+              <p class="endereco" id="checkout-paypal"></p>
+              <div class="linha-botoes">
+                <button class="botao fantasma" type="button" id="checkout-copiar-paypal">Copiar e-mail do PayPal</button>
+              </div>
+              <p id="checkout-copiado-paypal" class="aviso-aplicado" role="status"></p>
+            </div>
+            <div class="caixa-carteira" style="text-align:left">
+              <p class="rotulo">Bitcoin / Lightning — Wallet of Satoshi</p>
+              <p class="endereco" id="checkout-lightning"></p>
+              <div class="linha-botoes">
+                <button class="botao fantasma" type="button" id="checkout-copiar-lightning">Copiar endereço Lightning</button>
+              </div>
+              <p id="checkout-copiado-lightning" class="aviso-aplicado" role="status"></p>
+            </div>
+            <div class="caixa-carteira" style="text-align:left" id="checkout-caixa-carteira" hidden>
+              <p class="rotulo">Endereço da carteira — pagamento em cripto</p>
+              <p class="endereco" id="checkout-endereco"></p>
+              <div class="linha-botoes">
+                <button class="botao fantasma" type="button" id="checkout-copiar">Copiar endereço</button>
+              </div>
+              <p id="checkout-copiado" class="aviso-aplicado" role="status"></p>
+            </div>
+          </div>
+          <p id="checkout-gratis-nota" style="text-align:left" hidden>Este pedido é do <strong>guia bônus grátis</strong> — não há pagamento. Envie o resumo do pedido abaixo e o PDF será enviado após a confirmação do pedido.</p>
+          <div class="envio-caixa">
+            <p class="rotulo">Envie seu pedido para a Zvokra Studio IA</p>
+            <p>Depois de pagar, envie o resumo do pedido para o pedido ser localizado e confirmado. Se preferir, copie o resumo e envie por onde quiser.</p>
+            <div class="linha-botoes">
+              <button class="botao" type="button" id="checkout-enviar-wa">Enviar pedido no WhatsApp</button>
+              <button class="botao fantasma" type="button" id="checkout-copiar-resumo">Copiar resumo do pedido</button>
+            </div>
+            <p id="checkout-envio-msg" class="aviso-aplicado" role="status"></p>
+          </div>
+          <p>Com o pagamento confirmado, a produção ou o envio começa e você recebe o produto que comprou. Se precisar de ajuda, chame a Zvokra no atendimento no canto da página e informe seu código.</p>
+          <button class="botao" type="button" id="checkout-ok">Entendi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAT DE SUPORTE -->
+    <button class="chat-botao" id="chat-abrir" type="button" aria-label="Abrir atendimento automático">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 01-8 8H4l2.2-2.9A8 8 0 1121 12z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="12" r="1.3" fill="#fff"/><circle cx="13" cy="12" r="1.3" fill="#fff"/><circle cx="17" cy="12" r="1.3" fill="#fff"/></svg>
+      <span class="bolinha" aria-hidden="true"></span>
+    </button>
+    <div class="chat-painel" id="chat-painel" role="dialog" aria-label="Atendimento automático">
+      <div class="chat-topo">
+        <div class="avatar"><img src="assets/logo-muse-studio.png" alt="" width="44" height="44" style="border-radius:50%; image-rendering:pixelated" /></div>
+        <div>
+          <strong>Zvokra · Zvokra Studio IA</strong>
+          <small>● online — responde na hora</small>
+        </div>
+        <button class="fechar-chat" type="button" id="chat-fechar" aria-label="Fechar atendimento">✕</button>
+      </div>
+      <div class="chat-mensagens" id="chat-mensagens" aria-live="polite"></div>
+      <div class="chat-atalhos" id="chat-atalhos">
+        <button class="atalho" type="button" data-pergunta="O que está incluído no pacote?">O que está incluído?</button>
+        <button class="atalho" type="button" data-pergunta="Quanto custa?">Preços</button>
+        <button class="atalho" type="button" data-pergunta="Qual o prazo de entrega?">Prazo de entrega</button>
+        <button class="atalho" type="button" data-pergunta="Como eu pago?">Como pagar</button>
+        <button class="atalho" type="button" data-pergunta="Como recebo o vídeo?">Como recebo o vídeo</button>
+        <button class="atalho" type="button" data-pergunta="Quero comprar">Quero comprar</button>
+        <button class="atalho" type="button" data-pergunta="Como divulgar?">Divulgação</button>
+        <button class="atalho" type="button" data-pergunta="O que vocês entregam?">Catálogo e serviços</button>
+      </div>
+      <form class="chat-entrada" id="chat-form">
+        <input id="chat-texto" type="text" placeholder="Digite sua pergunta…" autocomplete="off" aria-label="Digite sua pergunta" />
+        <button type="submit" aria-label="Enviar pergunta"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12L20 4.5 15.5 20l-2.8-5.7L4.5 12z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12.7 14.3L20 4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </form>
+    </div>
+
+    <script>
+      /* ============================================================
+         CONFIG — valores da loja (fáceis de trocar no código)
+         - enderecoCarteira: endereço da carteira que recebe os
+           pagamentos em cripto (vazio = caixa não aparece).
+         - whatsappLoja: número de WhatsApp da loja (fixo) para o
+           botão "Enviar pedido" — o cliente não edita esse número.
+         - precos: valor de cada produto, em reais (0 = grátis).
+         Os dados de pagamento abaixo NUNCA aparecem na página aberta:
+         eles só são exibidos na tela de confirmação, depois que o
+         cliente registra o pedido.
+         ============================================================ */
+      const CONFIG = {
+        enderecoCarteira: "",
+        whatsappLoja: "5555981294110",
+        emailPayPal: "guilhermemarquesdeoliveira@gmail.com",
+        chavePix: "31973366424",
+        enderecoLightning: "spmgbr2026@walletofsatoshi.com",
+        precos: { unico: 97, tres: 247, cinco: 397, "cidade-padrao": 37, "cidade-personalizado": 97, "info-bonus": 0, "info-marketing": 47, "info-lancamento": 67, "info-vendas": 37, "info-combo": 97 }
+      };
+
+      const PACOTES = {
+        unico: { nome: "Vídeo Único", videos: 1 },
+        tres:  { nome: "Pacote 3 Vídeos", videos: 3 },
+        cinco: { nome: "Pacote 5 Vídeos + Thumbnails", videos: 5 },
+        "cidade-padrao": { nome: "Cidade Fênixlândia — Padrão (lançamento)", videos: 0 },
+        "cidade-personalizado": { nome: "Cidade Fênixlândia — Personalizada", videos: 0 },
+        "info-bonus": { nome: "O Primeiro Infoproduto — Guia Rápido (bônus grátis)", videos: 0 },
+        "info-marketing": { nome: "Marketing Digital na Prática (PDF)", videos: 0 },
+        "info-lancamento": { nome: "Lançamento de Infoproduto (PDF)", videos: 0 },
+        "info-vendas": { nome: "Vendas pela Internet (PDF)", videos: 0 },
+        "info-combo": { nome: "Combo Completo — 3 guias em PDF", videos: 0 }
+      };
+
+      const formatar = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: (v % 1 === 0 ? 0 : 2) });
+      const formatarVideo = (total, qtd) => (total / qtd).toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      function aplicarPrecos() {
+        document.querySelectorAll("[data-preco]").forEach((el) => {
+          const chave = el.getAttribute("data-preco");
+          if (CONFIG.precos[chave] != null) el.textContent = CONFIG.precos[chave] === 0 ? "Grátis" : formatar(CONFIG.precos[chave]);
+        });
+        document.querySelectorAll("[data-preco-video]").forEach((el) => {
+          const chave = el.getAttribute("data-preco-video");
+          if (CONFIG.precos[chave] != null && PACOTES[chave]) el.textContent = formatarVideo(CONFIG.precos[chave], PACOTES[chave].videos);
+        });
+      }
+      aplicarPrecos();
+
+      /* ---------- Pedidos registrados (salvos neste navegador) ---------- */
+      const CHAVE_PEDIDOS = "muse-studio-pedidos";
+      function carregarPedidos() {
+        try {
+          const bruto = localStorage.getItem(CHAVE_PEDIDOS);
+          const lista = bruto ? JSON.parse(bruto) : [];
+          return Array.isArray(lista) ? lista : [];
+        } catch (err) { return []; }
+      }
+      function salvarPedidos() {
+        try { localStorage.setItem(CHAVE_PEDIDOS, JSON.stringify(pedidosRegistrados)); } catch (err) {}
+      }
+      const pedidosRegistrados = carregarPedidos();
+
+      function resumoPedido(r) {
+        return "Pedido " + r.codigo + " — Zvokra Studio IA\n" +
+          "Produto: " + r.pacote + "\n" +
+          "Nome: " + r.nomeCliente + "\n" +
+          "Forma de pagamento: " + r.formaPagamento + "\n" +
+          "Valor: " + formatar(r.valor) + "\n" +
+          "Data/hora: " + r.dataHora + "\n" +
+          "Status: " + r.status;
+      }
+
+      function desenharPedido(registro) {
+        const lista = document.getElementById("lista-pedidos");
+        if (!lista) return;
+        const item = document.createElement("li");
+        item.className = "pedido-item";
+        const esquerda = document.createElement("span");
+        const cod = document.createElement("span");
+        cod.className = "pedido-cod";
+        cod.textContent = registro.codigo;
+        const nome = document.createElement("span");
+        nome.className = "pedido-nome";
+        nome.textContent = " " + registro.nomeCliente;
+        esquerda.appendChild(cod);
+        esquerda.appendChild(nome);
+        const status = document.createElement("span");
+        status.className = "pedido-status";
+        status.textContent = registro.status;
+        const detalhes = document.createElement("span");
+        detalhes.className = "pedido-detalhes";
+        detalhes.textContent = registro.pacote + " · " + registro.formaPagamento + " · " + formatar(registro.valor) + " · " + registro.dataHora;
+        const acoes = document.createElement("span");
+        acoes.className = "pedido-acoes";
+        const btnCopiar = document.createElement("button");
+        btnCopiar.className = "botao fantasma botao-mini";
+        btnCopiar.type = "button";
+        btnCopiar.textContent = "Copiar resumo do pedido";
+        const msg = document.createElement("span");
+        msg.className = "aviso-aplicado";
+        msg.setAttribute("role", "status");
+        btnCopiar.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(resumoPedido(registro));
+            msg.textContent = "Resumo copiado! Envie para a Zvokra Studio IA.";
+          } catch (err) {
+            msg.textContent = "Não foi possível copiar automaticamente neste navegador.";
+          }
+        });
+        acoes.appendChild(btnCopiar);
+        acoes.appendChild(msg);
+        item.appendChild(esquerda);
+        item.appendChild(status);
+        item.appendChild(detalhes);
+        item.appendChild(acoes);
+        lista.appendChild(item);
+        const vazio = document.getElementById("pedidos-vazio");
+        if (vazio) vazio.style.display = "none";
+      }
+      pedidosRegistrados.forEach(desenharPedido);
+
+      function registrarPedido(dados) {
+        const registro = {
+          codigo: dados.codigo,
+          nomeCliente: dados.nomeCliente,
+          formaPagamento: dados.formaPagamento,
+          valor: dados.valor,
+          pacote: dados.pacote,
+          dataHora: new Date().toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+          status: "Aguardando confirmação do Guilherme"
+        };
+        pedidosRegistrados.push(registro);
+        salvarPedidos();
+        desenharPedido(registro);
+        return registro;
+      }
+
+      /* ---------- Checkout ---------- */
+      const checkout = document.getElementById("checkout");
+      const checkoutResumo = document.getElementById("checkout-resumo");
+      const checkoutCopiar = document.getElementById("checkout-copiar");
+      const checkoutCopiado = document.getElementById("checkout-copiado");
+      const etapaPagamento = document.getElementById("checkout-etapa");
+      const etapaConfirmacao = document.getElementById("checkout-confirmacao");
+      const etapaDados = document.getElementById("checkout-dados");
+      let pacoteAtual = "tres";
+      let ultimoPedido = null;
+
+      /* Os dados de pagamento só entram na página aqui: na tela de
+         confirmação, depois que o cliente registra o pedido. */
+      function mostrarDadosPagamento(gratis) {
+        document.getElementById("checkout-pix").textContent = CONFIG.chavePix;
+        document.getElementById("checkout-paypal").textContent = CONFIG.emailPayPal;
+        document.getElementById("checkout-lightning").textContent = CONFIG.enderecoLightning;
+        const caixaCarteira = document.getElementById("checkout-caixa-carteira");
+        if (CONFIG.enderecoCarteira && CONFIG.enderecoCarteira.trim()) {
+          document.getElementById("checkout-endereco").textContent = CONFIG.enderecoCarteira.trim();
+          caixaCarteira.hidden = false;
+        } else {
+          caixaCarteira.hidden = true;
+        }
+        document.getElementById("checkout-pagamento-dados").style.display = gratis ? "none" : "";
+        document.getElementById("checkout-gratis-nota").hidden = !gratis;
+        document.getElementById("checkout-copiado-pix").textContent = "";
+        document.getElementById("checkout-copiado-paypal").textContent = "";
+        document.getElementById("checkout-copiado-lightning").textContent = "";
+        checkoutCopiado.textContent = "";
+        document.getElementById("checkout-envio-msg").textContent = "";
+      }
+
+      function abrirCheckout(chave) {
+        pacoteAtual = chave;
+        const p = PACOTES[chave];
+        checkoutResumo.innerHTML = CONFIG.precos[chave] === 0
+          ? "Você escolheu o <strong>" + p.nome + "</strong> — é <strong>grátis</strong>: registre o pedido e o PDF será enviado após a confirmação."
+          : "Você escolheu o <strong>" + p.nome + "</strong> — total de <strong>" +
+            formatar(CONFIG.precos[chave]) + "</strong>, pagamento único via Pix, PayPal, Bitcoin Lightning ou cripto. Os dados de pagamento aparecem na confirmação, depois que você registra o pedido.";
+        etapaPagamento.style.display = "";
+        etapaDados.classList.remove("mostrar");
+        etapaConfirmacao.classList.remove("mostrar");
+        checkout.hidden = false;
+        checkout.classList.add("aberto");
+        document.body.style.overflow = "hidden";
+        document.getElementById("checkout-fechar").focus();
+      }
+      function fecharCheckout() {
+        checkout.classList.remove("aberto");
+        checkout.hidden = true;
+        document.body.style.overflow = "";
+      }
+      document.querySelectorAll("[data-comprar]").forEach((botao) => {
+        botao.addEventListener("click", () => abrirCheckout(botao.getAttribute("data-comprar")));
+      });
+      document.getElementById("checkout-fechar").addEventListener("click", fecharCheckout);
+      document.getElementById("checkout-ok").addEventListener("click", fecharCheckout);
+      checkout.addEventListener("click", (e) => { if (e.target === checkout) fecharCheckout(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !checkout.hidden) fecharCheckout(); });
+
+      checkoutCopiar.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(CONFIG.enderecoCarteira.trim());
+          checkoutCopiado.textContent = "Endereço copiado. Confira na sua carteira antes de enviar.";
+        } catch (err) {
+          checkoutCopiado.textContent = "Não foi possível copiar automaticamente — selecione o endereço e copie manualmente.";
+        }
+      });
+
+      document.getElementById("checkout-copiar-pix").addEventListener("click", async () => {
+        const msg = document.getElementById("checkout-copiado-pix");
+        try {
+          await navigator.clipboard.writeText(CONFIG.chavePix);
+          msg.textContent = "Chave Pix copiada. Confira no seu banco antes de enviar.";
+        } catch (err) {
+          msg.textContent = "Não foi possível copiar automaticamente — selecione a chave Pix e copie manualmente.";
+        }
+      });
+
+      document.getElementById("checkout-copiar-paypal").addEventListener("click", async () => {
+        const msg = document.getElementById("checkout-copiado-paypal");
+        try {
+          await navigator.clipboard.writeText(CONFIG.emailPayPal);
+          msg.textContent = "E-mail do PayPal copiado. Confira antes de enviar o pagamento.";
+        } catch (err) {
+          msg.textContent = "Não foi possível copiar automaticamente — selecione o e-mail e copie manualmente.";
+        }
+      });
+
+      document.getElementById("checkout-copiar-lightning").addEventListener("click", async () => {
+        const msg = document.getElementById("checkout-copiado-lightning");
+        try {
+          await navigator.clipboard.writeText(CONFIG.enderecoLightning);
+          msg.textContent = "Endereço Lightning copiado. Confira na sua Wallet of Satoshi antes de enviar.";
+        } catch (err) {
+          msg.textContent = "Não foi possível copiar automaticamente — selecione o endereço e copie manualmente.";
+        }
+      });
+
+      const pedNome = document.getElementById("ped-nome");
+      const pedForma = document.getElementById("ped-forma");
+      const pedValor = document.getElementById("ped-valor");
+      const pedPacote = document.getElementById("ped-pacote");
+      const pedErro = document.getElementById("ped-erro");
+
+      document.getElementById("checkout-paguei").addEventListener("click", () => {
+        pedPacote.value = pacoteAtual;
+        pedValor.value = String(CONFIG.precos[pacoteAtual]).replace(".", ",");
+        if (CONFIG.precos[pacoteAtual] === 0) pedForma.value = "Bônus grátis — sem pagamento";
+        pedErro.textContent = "";
+        etapaPagamento.style.display = "none";
+        etapaConfirmacao.classList.remove("mostrar");
+        etapaDados.classList.add("mostrar");
+        pedNome.focus();
+      });
+
+      document.getElementById("checkout-voltar").addEventListener("click", () => {
+        etapaDados.classList.remove("mostrar");
+        etapaPagamento.style.display = "";
+      });
+
+      document.getElementById("checkout-registrar").addEventListener("click", () => {
+        const nome = pedNome.value.trim();
+        const txtValor = pedValor.value.replace("R$", "").trim();
+        const valor = txtValor.includes(",")
+          ? parseFloat(txtValor.replace(/\./g, "").replace(",", "."))
+          : parseFloat(txtValor);
+        const chavePacote = pedPacote.value;
+        const gratis = CONFIG.precos[chavePacote] === 0;
+        if (!nome) {
+          pedErro.textContent = "Informe seu nome — é com ele que a Zvokra Studio IA identifica o seu pedido.";
+          pedNome.focus();
+          return;
+        }
+        if (!gratis && !(valor > 0)) {
+          pedErro.textContent = "Informe o valor do pedido, para a confirmação conferir se chegou o valor certo.";
+          pedValor.focus();
+          return;
+        }
+        pedErro.textContent = "";
+        const codigo = "MS-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+        const registro = registrarPedido({
+          codigo: codigo,
+          nomeCliente: nome,
+          formaPagamento: pedForma.value,
+          valor: gratis ? 0 : valor,
+          pacote: PACOTES[chavePacote].nome
+        });
+        ultimoPedido = registro;
+        document.getElementById("checkout-codigo").textContent = codigo;
+        document.getElementById("checkout-resumo-pedido").textContent =
+          registro.nomeCliente + " · " + registro.pacote + " · " + registro.formaPagamento + " · " + formatar(registro.valor) + " · " + registro.dataHora;
+        mostrarDadosPagamento(gratis);
+        etapaDados.classList.remove("mostrar");
+        etapaConfirmacao.classList.add("mostrar");
+      });
+
+      /* ---------- Enviar pedido (WhatsApp) e copiar resumo ---------- */
+      document.getElementById("checkout-enviar-wa").addEventListener("click", () => {
+        const msg = document.getElementById("checkout-envio-msg");
+        if (!ultimoPedido) { msg.textContent = "Registre o pedido primeiro."; return; }
+        msg.textContent = "Abrindo o WhatsApp com o resumo do pedido pronto…";
+        window.open("https://wa.me/" + CONFIG.whatsappLoja + "?text=" + encodeURIComponent(resumoPedido(ultimoPedido)), "_blank", "noopener");
+      });
+      document.getElementById("checkout-copiar-resumo").addEventListener("click", async () => {
+        const msg = document.getElementById("checkout-envio-msg");
+        if (!ultimoPedido) { msg.textContent = "Registre o pedido primeiro."; return; }
+        try {
+          await navigator.clipboard.writeText(resumoPedido(ultimoPedido));
+          msg.textContent = "Resumo do pedido copiado! É só colar e enviar para a Zvokra Studio IA.";
+        } catch (err) {
+          msg.textContent = "Não foi possível copiar automaticamente — o resumo completo está na página Pedidos.";
+        }
+      });
+
+      /* ---------- Textos de divulgação — copiar ---------- */
+      document.querySelectorAll("[data-copiar-texto]").forEach((botao) => {
+        botao.addEventListener("click", async () => {
+          const alvo = document.getElementById(botao.getAttribute("data-copiar-texto"));
+          const msg = botao.parentElement.querySelector(".copiado-msg");
+          if (!alvo) return;
+          try {
+            await navigator.clipboard.writeText(alvo.innerText.trim());
+            if (msg) msg.textContent = "Texto copiado! É só colar e divulgar.";
+          } catch (err) {
+            if (msg) msg.textContent = "Não foi possível copiar automaticamente — selecione o texto acima e copie manualmente.";
+          }
+        });
+      });
+
+
+      /* ---------- Páginas da loja (roteador por hash) ---------- */
+      const ROTAS = ["inicio", "catalogo", "pacotes", "servicos", "divulgacao", "pedidos"];
+      const ALIAS = { "": "inicio", "pacotes": "pacotes", "divulgacao": "divulgacao", "pedidos": "pedidos", "catalogo": "catalogo", "servicos": "servicos" };
+      function rotaAtual() {
+        const h = location.hash.replace(/^#\/?/, "");
+        if (ROTAS.indexOf(h) >= 0) return h;
+        if (ALIAS[h]) return ALIAS[h];
+        return null; /* âncora interna da página inicial */
+      }
+      function mostrarPagina(nome) {
+        document.querySelectorAll("[data-pagina]").forEach((sec) => {
+          sec.classList.toggle("vista-oculta", sec.getAttribute("data-pagina") !== nome);
+        });
+        document.querySelectorAll("[data-rota]").forEach((a) => {
+          a.classList.toggle("ativo", a.getAttribute("data-rota") === nome);
+        });
+      }
+      function aplicarRota(rolarTopo) {
+        const rota = rotaAtual();
+        if (rota) {
+          mostrarPagina(rota);
+          if (rolarTopo) window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+        } else {
+          mostrarPagina("inicio");
+          const alvo = location.hash ? document.querySelector(location.hash) : null;
+          if (alvo) setTimeout(() => alvo.scrollIntoView(), 60);
+        }
+      }
+      window.addEventListener("hashchange", () => aplicarRota(true));
+      document.querySelectorAll("[data-ir]").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const destino = a.getAttribute("data-ir");
+          const ancora = a.getAttribute("href");
+          if (rotaAtual() !== destino) {
+            e.preventDefault();
+            mostrarPagina(destino);
+            history.replaceState(null, "", "#/" + destino);
+            document.querySelectorAll("[data-rota]").forEach((x) => x.classList.toggle("ativo", x.getAttribute("data-rota") === destino));
+            const alvo = document.querySelector(ancora);
+            if (alvo) setTimeout(() => alvo.scrollIntoView(), 60);
+          }
+        });
+      });
+      document.querySelectorAll("[data-abrir-chat]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const abrir = document.getElementById("chat-abrir");
+          if (abrir && !document.getElementById("chat-painel").classList.contains("aberto")) abrir.click();
+        });
+      });
+      aplicarRota(false);
+
+      /* ---------- Robô de atendimento ---------- */
+      const chatPainel = document.getElementById("chat-painel");
+      const chatMensagens = document.getElementById("chat-mensagens");
+      const chatTexto = document.getElementById("chat-texto");
+      let chatSaudou = false;
+
+      function bolha(texto, classe) {
+        const div = document.createElement("div");
+        div.className = "msg " + classe;
+        div.textContent = texto;
+        chatMensagens.appendChild(div);
+        chatMensagens.scrollTop = chatMensagens.scrollHeight;
+        return div;
+      }
+      function responderBot(texto) {
+        const digitando = bolha("•••", "bot digitando");
+        setTimeout(() => {
+          digitando.remove();
+          bolha(texto, "bot");
+        }, 550);
+      }
+
+      const INCLUI = "Todo pacote inclui o vídeo completo e pronto para postar:\n• Roteiro original\n• Cenas cinematográficas\n• Narração em português\n• Thumbnail do vídeo\n• Vídeo editado e finalizado\nVocê não grava nem edita nada — só recebe e posta.";
+      function textoPrecos() {
+        return "Nossos pacotes de vídeo:\n• Vídeo Único — " + formatar(CONFIG.precos.unico) + "\n• Pacote 3 Vídeos — " + formatar(CONFIG.precos.tres) + " (" + formatarVideo(CONFIG.precos.tres, 3) + " por vídeo)\n• Pacote 5 Vídeos + Thumbnails — " + formatar(CONFIG.precos.cinco) + " (" + formatarVideo(CONFIG.precos.cinco, 5) + " por vídeo)\nInfoprodutos em PDF (detalhes na página Catálogo):\n• O Primeiro Infoproduto — grátis (bônus)\n• Marketing Digital na Prática — " + formatar(CONFIG.precos["info-marketing"]) + "\n• Lançamento de Infoproduto — " + formatar(CONFIG.precos["info-lancamento"]) + "\n• Vendas pela Internet — " + formatar(CONFIG.precos["info-vendas"]) + "\n• Combo com os 3 guias — " + formatar(CONFIG.precos["info-combo"]) + " (avulsos somam R$ 151)\nE a nossa cidade (Escritório Pixtuoid — Cidade Fênixlândia), sem mensalidade:\n• Cidade Padrão — " + formatar(CONFIG.precos["cidade-padrao"]) + " (lançamento; preço normal R$ 47)\n• Cidade Personalizada — " + formatar(CONFIG.precos["cidade-personalizado"]) + "\nÉ só ir até a página Pacotes ou ao Catálogo e clicar em comprar.";
+      }
+      function textoPagamento() {
+        return "Você pode pagar por Pix, PayPal, Bitcoin Lightning (Wallet of Satoshi) ou carteira cripto.\nOs dados de pagamento (chave Pix, e-mail do PayPal, endereço Lightning) não ficam expostos na página: eles aparecem somente na tela de confirmação do seu pedido, depois que você registra o pedido.\nPasso a passo:\n1. Clique em comprar no produto desejado\n2. Registre o pedido com seu nome, a forma de pagamento e o produto — ele fica salvo neste navegador, com um código (MS-)\n3. Na confirmação, pague o valor exato pelos dados exibidos (tem botão de copiar) e envie o resumo do pedido pelo botão “Enviar pedido” ou copiando o resumo\n4. A confirmação do pagamento é feita pessoalmente no aplicativo de pagamento; aí a produção ou o envio começa.";
+      }
+      const RESPOSTAS = [
+        { chaves: ["inclui", "incluído", "incluido", "pacote tem", "vem junto", "recebo o que", "o que tem"], texto: () => INCLUI },
+        { chaves: ["catálogo", "catalogo", "entregam", "entrega o que", "serviços", "servicos", "avulso", "itens"], texto: () => "Temos uma página só para isso: o Catálogo. Toque em Catálogo no menu do topo (ou em Serviços, para itens avulsos como thumbnail, roteiro e narração separados). Cada item tem seu próprio cartão com o que vem nele e o botão de pedir. Nos pacotes, você recebe: vídeo editado, roteiro, cenas, narração em português e thumbnail — tudo pronto para postar. No Catálogo também estão os infoprodutos em PDF e a Cidade Fênixlândia." },
+        { chaves: ["infoproduto", "pdf", "guia", "e-book", "ebook", "combo", "marketing digital", "lançamento de infoproduto", "vendas pela internet", "primeiro infoproduto"], texto: () => "Nossos infoprodutos são guias em PDF, à venda na página Catálogo, seção Infoprodutos:\n• O Primeiro Infoproduto — Guia Rápido: GRÁTIS (bônus). 11 páginas, 10 capítulos + checklist de 7 dias, do tema à primeira venda\n• Marketing Digital na Prática — " + formatar(CONFIG.precos["info-marketing"]) + ": 22 páginas, conteúdo, SEO, e-mail, tráfego pago, copywriting, funil e métricas, com plano de 30 dias\n• Lançamento de Infoproduto — " + formatar(CONFIG.precos["info-lancamento"]) + ": 20 páginas, do zero à primeira turma em 30 dias, com cronogramas, modelos prontos e planilha de métricas\n• Vendas pela Internet — " + formatar(CONFIG.precos["info-vendas"]) + ": 16 páginas, funil, tráfego e conversão, da oferta até a recompra, com plano de 14 dias\n• Combo com os 3 guias — " + formatar(CONFIG.precos["info-combo"]) + " (avulsos somam R$ 151) e o bônus grátis vai junto\nA entrega é MANUAL: você registra o pedido, paga pelos dados da tela de confirmação e, com o pagamento confirmado, o PDF é enviado para você pessoalmente. Não é entrega automática. E nenhum guia promete renda: eles ensinam o método — o resultado depende do seu trabalho." },
+        { chaves: ["preço", "preco", "valor", "custa", "quanto", "pacote"], texto: textoPrecos },
+        { chaves: ["prazo", "demora", "tempo", "quando fica pronto", "quando entrega", "entrega"], texto: () => "A produção começa assim que o pagamento é confirmado (Pix, PayPal, Bitcoin Lightning ou carteira). O prazo de cada pacote é confirmado com você antes da produção começar, conforme a fila de pedidos — a Zvokra Studio IA fecha o prazo com você pessoalmente. Para os infoprodutos em PDF, o envio é manual e acontece depois da confirmação do pagamento." },
+        { chaves: ["pagar", "pagamento", "pago", "paguei", "carteira", "cripto", "pix", "paypal", "bitcoin", "lightning", "satoshi", "wallet of satoshi"], texto: textoPagamento },
+        { chaves: ["receber", "recebo", "baixar", "download", "arquivo"], texto: () => "Depois que a Zvokra Studio IA confirma o recebimento do pagamento, seu pedido entra em produção ou é enviado. Vídeos: você recebe o arquivo editado junto com a thumbnail, prontos para baixar e postar. Infoprodutos e a cidade: o envio é manual, feito pessoalmente após a confirmação — o PDF do guia ou o ZIP da cidade (e o link pronto, na versão Personalizada). Guarde o código do pedido que aparece na confirmação da compra." },
+        { chaves: ["tema", "assunto", "sobre o que", "nicho", "terror", "mistério", "misterio"], texto: () => "O foco é o nicho dark: inteligência artificial, mistério, terror, casos e histórias sombrias — como o exemplo “A IA Acordou” aqui da página. Você pode sugerir o tema do seu vídeo ao fazer o pedido, e ele é alinhado com você antes da produção." },
+        { chaves: ["garantia", "reembolso", "devolve", "devolução", "seguro", "confiança", "confiavel", "confiável"], texto: () => "Sua compra é protegida: a produção só começa após a confirmação do pagamento. Se o vídeo não for entregue conforme o combinado do pacote, a produção é refeita sem custo ou o valor é devolvido. Você escolhe." },
+        { chaves: ["guilherme", "humano", "pessoa", "falar com", "atendente", "dono", "vendedor"], texto: () => "Eu sou o atendimento automático da Zvokra Studio IA e resolvo as dúvidas mais comuns por aqui. Os pagamentos são confirmados pessoalmente pela Zvokra Studio IA, que acompanha cada pedido até a entrega. Se a sua dúvida continuar, registre seu pedido e envie o resumo pelo botão “Enviar pedido” da tela de confirmação — é por ele que seu caso é localizado." },
+        { chaves: ["exemplo", "amostra", "ver um vídeo", "ver um video", "portfólio", "portfolio"], texto: () => "Tem um exemplo real aqui na página: o vídeo “A IA Acordou”, com 7 cenas, narração em português, thumbnail e edição completa de 70 segundos. É só rolar até a seção “Veja um vídeo já produzido”." },
+        { chaves: ["cidade", "fênix", "fenix", "pixtuoid", "escritório 3d", "escritorio"], texto: () => "Também vendemos uma cópia da nossa cidade: o Escritório Pixtuoid — Cidade Fênixlândia, uma cidade 3D jogável no navegador onde você vê suas equipes de IA trabalhando — escritório central, praça, loja com o link de vendas dentro da cidade, Pregão de cripto com preços ao vivo, Prefeitura, Central de Vendas, cafeteria, biblioteca e moradias, com 50 personagens, missões e painéis.\nPreços (pagamento único, sem mensalidade):\n• Cidade Padrão — " + formatar(CONFIG.precos["cidade-padrao"]) + " no lançamento (preço normal R$ 47, só os 20 primeiros): ZIP + guia em PDF, abre em qualquer navegador e funciona offline\n• Cidade Personalizada — " + formatar(CONFIG.precos["cidade-personalizado"]) + ": sua marca, suas cores, nomes dos agentes e seus projetos, link pronto + ZIP e 30 dias de suporte\nGarantia de 7 dias. Sendo bem honesto: ela mostra o trabalho e organiza seus projetos — mas não trabalha sozinha, não se conecta sozinha com os seus agentes nem com o seu Claude Code e não gera dinheiro sozinha. A explicação completa está na página Catálogo, e a compra é pelos botões na página Pacotes." },
+        { chaves: ["comprar", "quero", "fechar"], texto: () => "É simples: escolha o produto (página Pacotes ou Catálogo) e clique em comprar. Na tela que abre, você registra o pedido com seu nome, a forma de pagamento e o produto — aí aparecem os dados de pagamento e os botões para enviar o pedido. Seu pedido fica salvo neste navegador, na página Pedidos, com um código próprio (MS-) para acompanhar tudo." },
+        { chaves: ["pedido", "código", "codigo", "acompanhar", "registrado"], texto: () => "Quando você clica em comprar e registra o pedido, você informa seu nome, a forma de pagamento, o valor e o produto — aí eu registro na hora e gero um código (começa com MS-). Ele fica na confirmação da compra e na página Pedidos, salvo neste navegador, com status “Aguardando confirmação do Guilherme”: a confirmação do pagamento é feita pessoalmente no aplicativo de pagamento (Pix, PayPal ou Wallet of Satoshi), porque o site não acessa nenhuma conta. Para o pedido chegar à Zvokra Studio IA, envie o resumo pelo botão “Enviar pedido” (WhatsApp) ou “Copiar resumo do pedido” da tela de confirmação. Guarde esse código: é com ele que acompanhamos seu pedido até a entrega." },
+        { chaves: ["divulgar", "divulgação", "divulgacao", "compartilhar", "compartilha"], texto: () => "Temos textos prontos de divulgação na seção Divulgação, aqui da página: um para o YouTube, um para o TikTok e um para o WhatsApp — todos com o título “A IA Acordou — E Nada Vai Ser Como Antes” e a chamada para garantir o pacote. É só copiar e colar onde quiser." },
+        { chaves: ["empresa", "zvokra studio", "quem é", "quem são", "quem administra", "studio"], texto: () => "A Zvokra Studio IA é a empresa que produz os vídeos dark com IA e os infoprodutos desta página — e quem administra tudo por aqui sou eu, a Zvokra: atendo os clientes, apresento os produtos e preços e registro cada pedido. Cada pagamento é confirmado pessoalmente antes da produção ou do envio." },
+        { chaves: ["assistir", "vídeo", "video", "acordou"], texto: () => "O vídeo “A IA Acordou — E Nada Vai Ser Como Antes” está aqui na página, na seção do vídeo de demonstração: 70 segundos, 7 cenas cinematográficas, narração em português e a thumbnail original como capa do player. É só apertar o play para ver o padrão que entregamos." },
+        { chaves: ["oi", "olá", "ola", "bom dia", "boa tarde", "boa noite", "e aí", "eai"], texto: () => "Olá! Que bom te ver por aqui. Posso te contar o que está incluído, os preços, o prazo, como pagar e como você recebe o vídeo. É só perguntar ou tocar em um dos atalhos abaixo." }
+      ];
+      const PADRAO = "Não entendi bem sua pergunta, mas posso ajudar com: o que está incluído, preços, infoprodutos, prazo de entrega, como pagar e como você recebe o produto. Toque em um atalho abaixo ou reformule a pergunta.";
+
+      function responder(pergunta) {
+        const p = " " + pergunta.toLowerCase() + " ";
+        for (const r of RESPOSTAS) {
+          if (r.chaves.some((c) => p.includes(c))) { responderBot(r.texto()); return; }
+        }
+        responderBot(PADRAO);
+      }
+
+      function abrirChat() {
+        chatPainel.classList.add("aberto");
+        if (!chatSaudou) {
+          chatSaudou = true;
+          setTimeout(() => bolha("Olá! Sou a Zvokra, e sou eu quem administra a Zvokra Studio IA aqui na página. Posso te mostrar os pacotes e preços, explicar como pagar e registrar seu pedido quando você comprar. Pergunte o que quiser — ou toque em um atalho abaixo.", "bot"), 250);
+        }
+        chatTexto.focus();
+      }
+      function fecharChat() { chatPainel.classList.remove("aberto"); }
+      document.getElementById("chat-abrir").addEventListener("click", () => {
+        chatPainel.classList.contains("aberto") ? fecharChat() : abrirChat();
+      });
+      document.getElementById("chat-fechar").addEventListener("click", fecharChat);
+      document.querySelectorAll("[data-pergunta]").forEach((botao) => {
+        botao.addEventListener("click", () => {
+          const pergunta = botao.getAttribute("data-pergunta");
+          bolha(pergunta, "eu");
+          responder(pergunta);
+        });
+      });
+      document.getElementById("chat-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pergunta = chatTexto.value.trim();
+        if (!pergunta) return;
+        bolha(pergunta, "eu");
+        chatTexto.value = "";
+        responder(pergunta);
+      });
+
+      /* ---------- Animações ao rolar ----------
+         Só esconde o que está fora da tela; um temporizador de segurança
+         revela qualquer elemento que chegue perto da área visível, para
+         nenhum conteúdo ficar invisível. */
+      (function () {
+        const elementos = Array.prototype.slice.call(document.querySelectorAll(".revelar"));
+        const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduz || !("IntersectionObserver" in window)) return;
+        const observador = new IntersectionObserver((entradas) => {
+          entradas.forEach((entrada) => {
+            if (entrada.isIntersecting) {
+              entrada.target.classList.remove("oculto");
+              observador.unobserve(entrada.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px 120px 0px" });
+        elementos.forEach((el) => {
+          if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+            el.classList.add("oculto");
+            observador.observe(el);
+          }
+        });
+        setTimeout(() => {
+          elementos.forEach((el) => el.classList.remove("oculto"));
+          observador.disconnect();
+        }, 1500);
+      })();
+
+      /* ---------- Rede neural animada do topo ---------- */
+      (function () {
+        const canvas = document.getElementById("rede-neural");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let pontos = [], largura = 0, altura = 0, rodando = true;
+
+        function dimensionar() {
+          const caixa = canvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          largura = caixa.width; altura = caixa.height;
+          canvas.width = largura * dpr; canvas.height = altura * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const qtd = Math.max(28, Math.min(70, Math.floor(largura * altura / 26000)));
+          pontos = [];
+          for (let i = 0; i < qtd; i++) {
+            pontos.push({
+              x: Math.random() * largura, y: Math.random() * altura,
+              vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+              r: Math.random() * 1.8 + 0.7
+            });
+          }
+        }
+        function desenhar() {
+          ctx.clearRect(0, 0, largura, altura);
+          const distMax = 130;
+          for (let i = 0; i < pontos.length; i++) {
+            for (let j = i + 1; j < pontos.length; j++) {
+              const dx = pontos[i].x - pontos[j].x, dy = pontos[i].y - pontos[j].y;
+              const d = Math.hypot(dx, dy);
+              if (d < distMax) {
+                ctx.strokeStyle = "rgba(56, 189, 248," + (0.35 * (1 - d / distMax)) + ")";
+                ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(pontos[i].x, pontos[i].y); ctx.lineTo(pontos[j].x, pontos[j].y); ctx.stroke();
+              }
+            }
+          }
+          pontos.forEach((p) => {
+            ctx.fillStyle = "rgba(103, 232, 249, 0.9)";
+            const lado = Math.max(3, p.r * 2);
+            ctx.fillRect(p.x - lado / 2, p.y - lado / 2, lado, lado);
+            if (!reduzMovimento) {
+              p.x += p.vx; p.y += p.vy;
+              if (p.x < 0 || p.x > largura) p.vx *= -1;
+              if (p.y < 0 || p.y > altura) p.vy *= -1;
+            }
+          });
+          if (!reduzMovimento && rodando) requestAnimationFrame(desenhar);
+        }
+        dimensionar();
+        desenhar();
+        let timer;
+        window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(() => { dimensionar(); if (reduzMovimento) desenhar(); }, 200); });
+        new IntersectionObserver((entradas) => {
+          rodando = entradas[0].isIntersecting;
+          if (rodando && !reduzMovimento) desenhar();
+        }).observe(canvas);
+      })();
+    </script>
+  </body>
+</html>
